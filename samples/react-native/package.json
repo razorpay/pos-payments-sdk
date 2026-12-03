@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "react": "16.13.1",
-    "react-native": "0.63.4",
+    "react-native": "0.88.1",
     "react-native-razorpay-pos-sdk": "file:../../packages/react-native-razorpay-pos-sdk"
   },
   "devDependencies": {
