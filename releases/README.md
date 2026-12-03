@@ -12,7 +12,7 @@ cd releases && shasum -a 256 -c SHA256SUMS
 
 | Version | Status | Released | File | Size | SHA-256 |
 |---|---|---|---|---|---|
-| 4.01 | Current | 2026-12-03 | [`razorpay-pos-payments-sdk-4.01.aar`](4.01/razorpay-pos-payments-sdk-4.01.aar) | 129 KB | `6e437fe6b8f170a7...` |
+| 4.01 | Current | 2026-12-03 | [`razorpay-pos-payments-sdk-4.01.aar`](4.01/razorpay-pos-payments-sdk-4.01.aar) | 130 KB | `6d12408fb68100a2...` |
 
 ## Notes
 
