@@ -28,7 +28,7 @@ The sample uses the AAR from this repository's [`releases/4.01`](../../releases/
 
 ## Environments
 
-`pos.appMode` in `local.properties`: `DEMO` for testing (the SDK sends your demo app key), `PROD` for real payments (it sends your production app key). The SDK requires the `prodAppKey` field in every mode, so while you only have a demo key the sample repeats it there. Details: [initialize](../../docs/initialize.md) and [go live](../../docs/go-live.md).
+`pos.appMode` in `local.properties`: `DEMO` for testing (the SDK sends your demo app key), `PROD` for real payments (it sends your production app key). The SDK requires the `prodAppKey` field in every mode, so while you only have a demo key the sample repeats it there. Details: [Initialize the SDK](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds#initialize-the-sdk) and [Go live](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds#go-live) in the integration guide.
 
 ## Status
 

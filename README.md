@@ -12,7 +12,7 @@ Your app  ──►  SDK (.aar)  ──►  Razorpay POS App  ──►  card re
 
 ## Platform
 
-The SDK is a native Android library for apps written in Java or Kotlin. It runs on a Razorpay POS terminal or on an Android phone with the Razorpay POS App. Follow the [quick start](#quick-start-native-android) below, then [Getting started](docs/getting-started.md). The [Android native sample](samples/android-native) is a complete, working app.
+The SDK is a native Android library for apps written in Java or Kotlin. It runs on a Razorpay POS terminal or on an Android phone with the Razorpay POS App. Follow the [quick start](#quick-start-native-android) below, then the [integration guide](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds), which covers every API, the payment result, error codes and going live. The [Android native sample](samples/android-native) is a complete, working app.
 
 There is no iOS version: Razorpay POS devices run Android.
 
@@ -74,7 +74,7 @@ There is no iOS version: Razorpay POS devices run Android.
    }
    ```
 
-A complete, runnable version of this is the [Android native sample](samples/android-native). The full guide is in [`docs/`](docs/README.md).
+A complete, runnable version of this is the [Android native sample](samples/android-native). Every API, the payment result, the error codes and going live are covered in the [integration guide](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds).
 
 ## Requirements
 
@@ -88,7 +88,6 @@ A complete, runnable version of this is the [Android native sample](samples/andr
 | Folder | Contents |
 |---|---|
 | [`releases/`](releases/README.md) | The SDK binary (`.aar`), with its checksum |
-| [`docs/`](docs/README.md) | Step-by-step guides and the API reference |
 | [`samples/android-native/`](samples/android-native) | **Start here.** Smallest working Android app |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each SDK version |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | How to propose a change, and how to report a vulnerability |
@@ -104,11 +103,11 @@ The current version is **4.01**; the file is in [`releases/`](releases/README.md
 | `DEMO` | Testing and development | `demoAppKey` |
 | `PROD` | Real payments | `prodAppKey` |
 
-Test your integration in `DEMO` first. When Razorpay POS has verified it, switch `appMode` to `PROD` and use your production key. See [initialize](docs/initialize.md) and [go live](docs/go-live.md).
+Test your integration in `DEMO` first. When Razorpay POS has verified it, switch `appMode` to `PROD` and use your production key. See [Initialize the SDK](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds#initialize-the-sdk) and [Go live](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds#go-live) in the integration guide.
 
 ## Why do some names still say "Eze" or "Ezetap"?
 
-The SDK was originally built under the Ezetap name. From 4.01 the class you call is `com.eze.api.RazorpayAPI`. The former class, `com.eze.api.EzeAPI`, is still in the library as a deprecated alias that forwards every call, so existing code keeps working; use `RazorpayAPI` in new code. A few names keep their original form because changing them would break existing apps: the packages `com.eze.api` and `com.ezetap.sdk`, the SDK activity `EzeAPIActivity`, and the Razorpay POS App ids `com.ezetap.service.*`. Your code must use those names as they are. From 4.01 the error codes start with `RZP_` and `RZPCLI_`. Everything else - documentation, samples, file names - uses the Razorpay name. See [naming](docs/naming.md).
+The SDK was originally built under the Ezetap name. From 4.01 the class you call is `com.eze.api.RazorpayAPI`. The former class, `com.eze.api.EzeAPI`, is still in the library as a deprecated alias that forwards every call, so existing code keeps working; use `RazorpayAPI` in new code. A few names keep their original form because changing them would break existing apps: the packages `com.eze.api` and `com.ezetap.sdk`, the SDK activity `EzeAPIActivity`, and the Razorpay POS App ids `com.ezetap.service.*`. Your code must use those names as they are. From 4.01 the error codes start with `RZP_` and `RZPCLI_`. Everything else - documentation, samples, file names - uses the Razorpay name.
 
 ## Support
 
