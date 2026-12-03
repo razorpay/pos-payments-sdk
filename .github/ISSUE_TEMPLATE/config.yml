@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Need help with an integration
+    url: https://github.com/razorpay/pos-payments-sdk/tree/master/docs
+    about: Read the integration guides first, or email pos-integrations@razorpay.com.
   - name: Report a security vulnerability
     url: https://github.com/razorpay/pos-payments-sdk/blob/master/SECURITY.md
     about: Please do not open a public issue for a security problem. Follow the security policy.

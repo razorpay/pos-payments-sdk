@@ -114,3 +114,7 @@ The SDK was originally built under the Ezetap name, and the compiled library kee
 Integration questions: email **pos-integrations@razorpay.com**, or open an issue.
 
 Security problems: do not open an issue; follow [SECURITY.md](SECURITY.md).
+
+## License
+
+MIT Licensed. See [LICENSE](LICENSE).
