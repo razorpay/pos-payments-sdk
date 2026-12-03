@@ -11,9 +11,6 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // The SDK is a local AAR. This points at the release folder of this repository;
-        // if you copy this sample elsewhere, put the .aar in app/libs and use dirs 'app/libs'.
-        flatDir { dirs '../../releases/4.01' }
     }
 }
 

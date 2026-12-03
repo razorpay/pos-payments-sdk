@@ -16,7 +16,7 @@ It shows the whole flow in three short classes:
 2. Open the folder in Android Studio (or run `./gradlew :app:assembleDebug`).
 3. Install on a Razorpay POS device (or an Android phone that has the Razorpay POS App; the SDK does not install it) and tap the buttons in order: **Initialize**, **Pay**, then the rest.
 
-The sample uses the AAR from this repository's [`releases/4.01`](../../releases/4.01) folder through `flatDir` in `settings.gradle`. If you copy the sample elsewhere, put `razorpay-pos-payments-sdk-4.01.aar` into `app/libs` and point `flatDir` at it.
+The sample uses the AAR from this repository's [`releases/4.01`](../../releases/4.01) folder (see `app/build.gradle`). If you copy the sample elsewhere, put `razorpay-pos-payments-sdk-4.01.aar` into `app/libs` and use `implementation files('libs/razorpay-pos-payments-sdk-4.01.aar')`, as in the [quick start](../../README.md#quick-start-native-android).
 
 ## Things worth copying into your own app
 
