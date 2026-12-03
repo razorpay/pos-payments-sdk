@@ -21,6 +21,7 @@ All notable changes to the released SDK versions. Dates are the dates each versi
 - The SDK no longer downloads, installs or updates the Razorpay POS App. `checkForUpdates` and `installApk` are removed, and so are the file provider (`EzetapFileProvider` and its `provider_paths` resource) and the storage permissions. If your manifest declares `com.ezetap.sdk.EzetapFileProvider` from older instructions, remove it. The install-related error constants stay in `EzetapErrors`, deprecated, so existing code still compiles.
 
 ### Fixed
+- The SDK keeps its settings, including the app key, in the app's no-backup storage, so they are never included in Android backups or device transfers, whatever the app's `android:allowBackup` setting. It no longer stores the login response.
 - The SDK ships its own R8 rule, so minified release builds no longer fail when the app keeps the SDK's classes (for example `-keep class com.eze.** { *; }`).
 - The SDK's manifest no longer sets `android:allowBackup`, `android:label` or `android:supportsRtl` on your app, so it merges into new Android Studio projects without changes.
 - Calls that fail validation (for example an empty `captureSignature`, or `prepareDevice` with a custom login) no longer go on to open the POS App after returning the error.
