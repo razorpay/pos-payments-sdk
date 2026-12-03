@@ -19,19 +19,25 @@ There is no iOS version: Razorpay POS devices run Android.
 ## Quick start (native Android)
 
 1. **Get credentials.** Ask Razorpay POS for an EXT-DEV app key (testing) and, later, a production app key.
-2. **Add the SDK.** Download [`razorpay-pos-payments-sdk-4.01.aar`](releases/4.01/razorpay-pos-payments-sdk-4.01.aar) into your app's `libs/` folder and add:
+2. **Add the SDK.** Download [`razorpay-pos-payments-sdk-4.01.aar`](releases/4.01/razorpay-pos-payments-sdk-4.01.aar) into your app module's `libs/` folder (`app/libs/`) and add it to the module's dependencies. No repository setup is needed.
 
    ```gradle
-   // settings.gradle or the project's build.gradle
-   repositories { flatDir { dirs 'libs' } }
-
    // app/build.gradle
    dependencies {
-       implementation(name: 'razorpay-pos-payments-sdk-4.01', ext: 'aar')
+       implementation files('libs/razorpay-pos-payments-sdk-4.01.aar')
    }
    ```
 
-   Nothing else is needed in your manifest: the SDK's own manifest is merged automatically.
+   ```kotlin
+   // app/build.gradle.kts
+   dependencies {
+       implementation(files("libs/razorpay-pos-payments-sdk-4.01.aar"))
+   }
+   ```
+
+   Add the AAR to your app module. If your payment code is in one of your own library modules, use `compileOnly` with the same `files(...)` line there and keep `implementation` in the app module: Android Gradle Plugin cannot package a local `.aar` inside another library.
+
+   Nothing else is needed in your manifest: the SDK's activity, permissions and `<queries>` for the Razorpay POS App are merged automatically, and the SDK does not change your app's own attributes. The SDK keeps login data in your app's private storage, so for an app that takes payments we recommend `android:allowBackup="false"`.
 3. **Initialize once**, after your user logs in:
 
    ```java

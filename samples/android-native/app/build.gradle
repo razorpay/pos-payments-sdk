@@ -39,6 +39,7 @@ android {
 }
 
 dependencies {
-    // The Razorpay POS SDK (file name without ".aar"), found through flatDir in settings.gradle.
-    implementation(name: 'razorpay-pos-payments-sdk-4.01', ext: 'aar')
+    // The Razorpay POS SDK, from this repository's release folder.
+    // In your own app, put the .aar in app/libs and use files('libs/razorpay-pos-payments-sdk-4.01.aar').
+    implementation files('../../../releases/4.01/razorpay-pos-payments-sdk-4.01.aar')
 }
