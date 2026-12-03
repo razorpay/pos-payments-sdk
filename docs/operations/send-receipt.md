@@ -20,7 +20,7 @@ RazorpayAPI.sendReceipt(Context context, int requestCode, JSONObject request);
 | `mobileNo` | string | See note | The customer's mobile number, for an SMS. |
 | `email` | string | See note | The customer's e-mail address. |
 
-Send at least one of `mobileNo` and `email`. SDK 4.01 rejects the call if both are missing (`EZECLI_323026`, "Please fill the mobile number") and if `email` is not a valid address (`ERROR_323024`, "Email is invalid").
+Send at least one of `mobileNo` and `email`. SDK 4.01 rejects the call if both are missing (`RZPCLI_323026`, "Please fill the mobile number") and if `email` is not a valid address (`RZPCLI_323024`, "Email is invalid").
 
 Example:
 
@@ -61,13 +61,13 @@ Failure:
 {
     "status": "fail",
     "error": {
-        "code": "EZECLI_323026",
+        "code": "RZPCLI_323026",
         "message": "Please fill the mobile number"
     }
 }
 ```
 
-Other errors: `EZECLI_323027` (transaction id missing), `EZECLI_323025` (a general error in the receipt call) and `EZETAP_0000077` (the receipt could not be sent). See [Error codes](../errors.md).
+Other errors: `RZPCLI_323027` (transaction id missing), `RZPCLI_323025` (a general error in the receipt call) and `RZP_0000077` (the receipt could not be sent). See [Error codes](../errors.md).
 
 ## Handling the result
 

@@ -151,7 +151,7 @@ Failure:
 {
     "status": "fail",
     "error": {
-        "code": "EZETAP_1000008",
+        "code": "RZP_1000008",
         "message": "Expired Card / Invalid Expiration Date. Please use a valid card."
     }
 }
@@ -188,5 +188,5 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 ## Notes
 
 - The payment mode in the response is `CNP` and the transaction type is `REMOTE_PAY`.
-- For remote payments SDK 4.01 returns success only when the response carries a transaction id and the status `AUTHORIZED`. Otherwise you get `EZECLI_323009` ("Error occurred during TAKE PAYMENT"), or `EZECLI_323037` if the response could not be read. In both cases the payment may have been started: do not start a second one. Fetch the first one with [Fetch payment details](../operations/payment-details.md) using your `reference1`. See [Handling failures](../guides/handling-failures.md).
+- For remote payments SDK 4.01 returns success only when the response carries a transaction id and the status `AUTHORIZED`. Otherwise you get `RZPCLI_323009` ("Error occurred during TAKE PAYMENT"), or `RZPCLI_323037` if the response could not be read. In both cases the payment may have been started: do not start a second one. Fetch the first one with [Fetch payment details](../operations/payment-details.md) using your `reference1`. See [Handling failures](../guides/handling-failures.md).
 - If the response never arrives, use [Check for an incomplete payment](../operations/check-incomplete-payment.md).

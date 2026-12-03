@@ -163,13 +163,13 @@ Failure:
 {
     "status": "fail",
     "error": {
-        "code": "EZETAP_1000008",
+        "code": "RZP_1000008",
         "message": "Expired Card / Invalid Expiration Date. Please use a valid card."
     }
 }
 ```
 
-If the check itself fails you get `EZECLI_323017` ("Error occurred while checking for incomplete transactions").
+If the check itself fails you get `RZPCLI_323017` ("Error occurred while checking for incomplete transactions").
 
 ## Handling the result
 

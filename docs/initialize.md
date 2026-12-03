@@ -13,7 +13,7 @@
 
 `initialize` is the first call. Call it after the user logs in to your app or, if your app has no login, when the user reaches the home screen. Call it again only after you have called [`close`](operations/close.md).
 
-If you call another API before `initialize`, you get `EZECLI_323006` (device not initialized, call the initialize API).
+If you call another API before `initialize`, you get `RZPCLI_323006` (device not initialized, call the initialize API).
 
 ## Request
 
@@ -41,7 +41,7 @@ Which fields you must send, by mode:
 | `prodAppKey` | Required | Required |
 | `demoAppKey` | Required | Not used (if you send it, it must not be empty) |
 
-> **Note.** `prodAppKey` and `captureSignature` are required in every mode: with the default app-key login, SDK 4.01 rejects the call with `EZECLI_323007` when either is missing, whatever the mode. Empty values are rejected too. If you do not have a production key yet, send a non-empty placeholder in `prodAppKey`: while `appMode` is not `PROD` the SDK does not send it to the POS App. Always send `demoAppKey` when you are not in `PROD` mode, because that is the key the SDK uses (see below).
+> **Note.** `prodAppKey` and `captureSignature` are required in every mode: with the default app-key login, SDK 4.01 rejects the call with `RZPCLI_323007` when either is missing, whatever the mode. Empty values are rejected too. If you do not have a production key yet, send a non-empty placeholder in `prodAppKey`: while `appMode` is not `PROD` the SDK does not send it to the POS App. Always send `demoAppKey` when you are not in `PROD` mode, because that is the key the SDK uses (see below).
 
 Example, for testing:
 
@@ -103,7 +103,7 @@ The SDK does not check that a key belongs to the mode you chose. It only checks 
 
 **3. The SDK passes `appMode` on, unchanged.** The POS App receives the exact text you sent, together with the key, the merchant name and the currency. To choose the package and the key, the SDK distinguishes only `PROD` from everything else.
 
-**4. The POS App and the Razorpay POS servers do the rest.** They decide which environment processes the request and whether the key is valid. If the key does not match the environment, the call fails with a server error, typically `EZETAP_0000073` (invalid credentials).
+**4. The POS App and the Razorpay POS servers do the rest.** They decide which environment processes the request and whether the key is valid. If the key does not match the environment, the call fails with a server error, typically `RZP_0000073` (invalid credentials).
 
 What this means for you:
 
@@ -123,8 +123,8 @@ On Razorpay POS terminals the SDK ignores `playStoreHosting`. It recognises PAX,
 
 The SDK does not download or install the POS App. If the POS App is not installed when you make a call:
 
-- On a phone with `playStoreHosting` set to `true`, the SDK shows the dialog "Razorpay POS Service App Required" (the SDK's own text, quoted as it is; see [Naming](naming.md)). **Proceed** opens the POS App's page on Google Play, and the call returns `EZECLI_323049`. **Cancel** returns `EZECLI_323003`.
-- Otherwise, the call returns `EZECLI_323049` ("Razorpay POS App is not installed on this device") straight away.
+- On a phone with `playStoreHosting` set to `true`, the SDK shows the dialog "Razorpay POS Service App Required" (the SDK's own text, quoted as it is; see [Naming](naming.md)). **Proceed** opens the POS App's page on Google Play, and the call returns `RZPCLI_323049`. **Cancel** returns `RZPCLI_323003`.
+- Otherwise, the call returns `RZPCLI_323049` ("Razorpay POS App is not installed on this device") straight away.
 
 In both cases your app receives the error in `onActivityResult`. Install the POS App, then make the call again.
 
@@ -148,7 +148,7 @@ Failure, for example when a mandatory field is missing:
 {
     "status": "fail",
     "error": {
-        "code": "EZECLI_323007",
+        "code": "RZPCLI_323007",
         "message": "Mandatory parameters are missing"
     }
 }
@@ -158,12 +158,12 @@ Errors you can meet here:
 
 | Code | Meaning |
 |---|---|
-| `EZECLI_323007` | A mandatory field is missing or empty. |
-| `EZECLI_323000` | `EzeAPIActivity` is missing from your merged manifest. |
-| `EZECLI_323049` | The POS App is not installed. See [When the POS App is missing](#when-the-pos-app-is-missing). |
-| `EZECLI_323003` | The POS App is not installed, and the user cancelled the dialog that offers to open Google Play. |
-| `EZECLI_323008` | The SDK failed to initialize the device. |
-| `EZETAP_0000073` | Invalid credentials: the key does not match the environment, or is wrong. |
+| `RZPCLI_323007` | A mandatory field is missing or empty. |
+| `RZPCLI_323000` | `EzeAPIActivity` is missing from your merged manifest. |
+| `RZPCLI_323049` | The POS App is not installed. See [When the POS App is missing](#when-the-pos-app-is-missing). |
+| `RZPCLI_323003` | The POS App is not installed, and the user cancelled the dialog that offers to open Google Play. |
+| `RZPCLI_323008` | The SDK failed to initialize the device. |
+| `RZP_0000073` | Invalid credentials: the key does not match the environment, or is wrong. |
 
 All codes are in [Error codes](errors.md).
 
@@ -184,7 +184,7 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
             JSONObject error = response.getJSONObject("error");
             String code = error.getString("code");
             String message = error.getString("message");
-            // Tell the user, and fix the configuration if the code is EZECLI_323007.
+            // Tell the user, and fix the configuration if the code is RZPCLI_323007.
         }
     } catch (JSONException e) {
         // The response was not valid JSON.

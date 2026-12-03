@@ -25,7 +25,7 @@ Your app  -->  SDK (.aar)  -->  Razorpay POS App  -->  card reader + Razorpay se
 ```
 
 1. Your app includes the SDK and calls a method on the `RazorpayAPI` class, for example `RazorpayAPI.pay(...)`.
-2. The SDK checks that the **Razorpay POS App** is installed on the device and starts it. The SDK does not install the POS App: if it is missing, the call fails with `EZECLI_323049`. On a phone with [`playStoreHosting`](initialize.md#playstorehosting) set, the SDK first offers to open the POS App on Google Play.
+2. The SDK checks that the **Razorpay POS App** is installed on the device and starts it. The SDK does not install the POS App: if it is missing, the call fails with `RZPCLI_323049`. On a phone with [`playStoreHosting`](initialize.md#playstorehosting) set, the SDK first offers to open the POS App on Google Play.
 3. The POS App talks to the card reader (for card payments) and to the Razorpay POS servers, guides the user through the payment and works out the final status.
 4. The SDK returns that status to your app, in `onActivityResult` of the Activity that made the call.
 
@@ -156,7 +156,7 @@ Failure:
 {
     "status": "fail",
     "error": {
-        "code": "EZETAP_XXXX",
+        "code": "RZP_XXXX",
         "message": "Transaction failed with some error"
     }
 }

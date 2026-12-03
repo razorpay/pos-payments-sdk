@@ -38,7 +38,7 @@ Success:
 }
 ```
 
-Failure: the usual `fail` envelope. A general error in this call is `EZECLI_323014` ("Error occurred in LOGOUT").
+Failure: the usual `fail` envelope. A general error in this call is `RZPCLI_323014` ("Error occurred in LOGOUT").
 
 ## Handling the result
 
@@ -66,4 +66,4 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 ## Notes
 
-- After `close`, any other call fails with `EZECLI_323006` until you call `initialize` again.
+- After `close`, any other call fails with `RZPCLI_323006` until you call `initialize` again.

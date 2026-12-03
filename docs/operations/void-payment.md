@@ -47,13 +47,13 @@ Failure:
 {
     "status": "fail",
     "error": {
-        "code": "EZETAP_0000027",
+        "code": "RZP_0000027",
         "message": "Transaction cannot be voided in its current status."
     }
 }
 ```
 
-Void errors you can meet: `EZETAP_0000027` (cannot be voided in its current status), `EZETAP_0000157` (void not allowed for this transaction), `EZETAP_0000025` and `EZETAP_0000026` (unknown transaction id), and `EZECLI_323013` (a general error in the void call). See [Error codes](../errors.md).
+Void errors you can meet: `RZP_0000027` (cannot be voided in its current status), `RZP_0000157` (void not allowed for this transaction), `RZP_0000025` and `RZP_0000026` (unknown transaction id), and `RZPCLI_323013` (a general error in the void call). See [Error codes](../errors.md).
 
 ## Handling the result
 

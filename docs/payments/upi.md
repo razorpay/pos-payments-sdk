@@ -161,7 +161,7 @@ Failure:
 {
     "status": "fail",
     "error": {
-        "code": "EZETAP_1000008",
+        "code": "RZP_1000008",
         "message": "Expired Card / Invalid Expiration Date. Please use a valid card."
     }
 }

@@ -11,7 +11,7 @@ import org.json.JSONObject;
  *
  * <pre>
  * success: {"status":"success", "error":"", "result":{ ... "txn":{"txnId":"...","status":"AUTHORIZED"} ... }}
- * failure: {"status":"fail",    "error":{"code":"EZECLI_...","message":"..."}}
+ * failure: {"status":"fail",    "error":{"code":"RZPCLI_...","message":"..."}}
  * </pre>
  */
 final class SdkResult {

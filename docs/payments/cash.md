@@ -150,7 +150,7 @@ Failure:
 {
     "status": "fail",
     "error": {
-        "code": "EZETAP_1000008",
+        "code": "RZP_1000008",
         "message": "Expired Card / Invalid Expiration Date. Please use a valid card."
     }
 }
@@ -186,5 +186,5 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 ## Notes
 
-- Cash payment must be enabled for your merchant account. If it is not, the call fails with `EZETAP_0000168` (see [Error codes](../errors.md)).
+- Cash payment must be enabled for your merchant account. If it is not, the call fails with `RZP_0000168` (see [Error codes](../errors.md)).
 - A cash payment is recorded as settled at once (`settlementStatus` is `SETTLED` in the sample).

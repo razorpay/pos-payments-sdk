@@ -28,7 +28,7 @@ RazorpayAPI.chequeTransaction(Context context, int requestCode, JSONObject reque
 | `options.references.additionalReferences` | array of strings | No | Secondary context for the payment. |
 | `options.customer.name`, `mobileNo`, `email` | string | No | Customer details, used for the e-receipt. |
 
-The `cheque` object sits at the top level of the request, next to `amount` and `options`. The server requires the bank code, cheque number and cheque date: without them the call fails with `EZETAP_0000170`. A wrong date format fails with `EZETAP_0000171`.
+The `cheque` object sits at the top level of the request, next to `amount` and `options`. The server requires the bank code, cheque number and cheque date: without them the call fails with `RZP_0000170`. A wrong date format fails with `RZP_0000171`.
 
 > **Note.** Put the `cheque` object at the top level of the request, as shown here, not inside `options`. SDK 4.01 does not read a top-level `userName` for cheque payments, so the examples leave it out.
 
@@ -176,7 +176,7 @@ Failure:
 {
     "status": "fail",
     "error": {
-        "code": "EZETAP_1000008",
+        "code": "RZP_1000008",
         "message": "Expired Card / Invalid Expiration Date. Please use a valid card."
     }
 }
@@ -212,5 +212,5 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 ## Notes
 
-- Cheque payment must be enabled for your merchant account. If it is not, the call fails with `EZETAP_0000169` (see [Error codes](../errors.md)).
+- Cheque payment must be enabled for your merchant account. If it is not, the call fails with `RZP_0000169` (see [Error codes](../errors.md)).
 - The bank codes in the sample request and the sample response differ (`icic0000234` and `ICIC0000298`) because the samples were recorded separately. Your response echoes what you sent.

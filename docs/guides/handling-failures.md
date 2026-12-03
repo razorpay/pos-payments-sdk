@@ -12,9 +12,9 @@ Read it before you ship. Every call can fail, and a payment call can also end in
 
 | Kind | Code prefix | Cause | Who deals with it |
 |---|---|---|---|
-| Input validation (SDK) failures | `EZECLI_` | Your request is wrong, or the SDK is not installed or set up correctly | You, at development time |
-| Razorpay POS server failures | `EZETAP_` | The account is not set up for the call, or the payment gateway, bank or wallet refused or did not answer | The user, who must be told |
-| Anomalies | `EZECLI_323009` (and `EZECLI_323037`) | The payment was started, but the app did not get a clear result | Your app, by checking the payment status |
+| Input validation (SDK) failures | `RZPCLI_` | Your request is wrong, or the SDK is not installed or set up correctly | You, at development time |
+| Razorpay POS server failures | `RZP_` | The account is not set up for the call, or the payment gateway, bank or wallet refused or did not answer | The user, who must be told |
+| Anomalies | `RZPCLI_323009` (and `RZPCLI_323037`) | The payment was started, but the app did not get a clear result | Your app, by checking the payment status |
 
 All failures arrive as `resultCode == RESULT_CANCELED` with `status` set to `fail` and an `error` object that has a `code` and a `message`. See [Getting started](../getting-started.md#the-result). All codes are listed in [Error codes](../errors.md).
 
@@ -26,7 +26,7 @@ The SDK checks your request and its own setup before it calls the POS App. Examp
 {
     "status": "fail",
     "error": {
-        "code": "EZECLI_323007",
+        "code": "RZPCLI_323007",
         "message": "Mandatory parameters are missing"
     }
 }
@@ -38,28 +38,28 @@ The input-validation failures are:
 
 | Error code | Error message |
 |---|---|
-| `EZECLI_323003` | Service app installation was cancelled |
-| `EZECLI_323006` | Device not initialized, call INITIALIZE API |
-| `EZECLI_323007` | Mandatory parameters are missing |
-| `EZECLI_323016` | Please fill the amount |
-| `EZECLI_323026` | Please fill the mobile number |
-| `EZECLI_323027` | Please fill the transaction id |
-| `ERROR_323024` | Email is invalid |
-| `EZECLI_323049` | Razorpay POS App is not installed on this device |
+| `RZPCLI_323003` | Service app installation was cancelled |
+| `RZPCLI_323006` | Device not initialized, call INITIALIZE API |
+| `RZPCLI_323007` | Mandatory parameters are missing |
+| `RZPCLI_323016` | Please fill the amount |
+| `RZPCLI_323026` | Please fill the mobile number |
+| `RZPCLI_323027` | Please fill the transaction id |
+| `RZPCLI_323024` | Email is invalid |
+| `RZPCLI_323049` | Razorpay POS App is not installed on this device |
 
-`EZECLI_323049` and `EZECLI_323003` mean that the Razorpay POS App is not installed on the device. See [When the POS App is missing](../initialize.md#when-the-pos-app-is-missing).
+`RZPCLI_323049` and `RZPCLI_323003` mean that the Razorpay POS App is not installed on the device. See [When the POS App is missing](../initialize.md#when-the-pos-app-is-missing).
 
-> **Note.** These are the codes of SDK 4.01. `EZECLI_323041` means "Not able to find the valid action to continue." Branch on the codes in this table.
+> **Note.** These are the codes of SDK 4.01. `RZPCLI_323041` means "Not able to find the valid action to continue." Branch on the codes in this table.
 
 ## 2. Server failures
 
-These happen when your account is configured wrongly for the call, when the payment gateway, bank or wallet returns an error, or when the server cannot reach them. The code starts with `EZETAP_`. Example:
+These happen when your account is configured wrongly for the call, when the payment gateway, bank or wallet returns an error, or when the server cannot reach them. The code starts with `RZP_`. Example:
 
 ```json
 {
     "status": "fail",
     "error": {
-        "code": "EZETAP_1000008",
+        "code": "RZP_1000008",
         "message": "Expired Card / Invalid Expiration Date. Please use a valid card."
     }
 }
@@ -73,9 +73,9 @@ An anomaly is a failure after which you cannot tell whether the payment happened
 
 | Error code | Error message |
 |---|---|
-| `EZECLI_323009` | Error occurred during TAKE PAYMENT |
+| `RZPCLI_323009` | Error occurred during TAKE PAYMENT |
 
-The SDK also returns `EZECLI_323037` ("Error occurred during payment. Call get transaction detail"), which has the same meaning.
+The SDK also returns `RZPCLI_323037` ("Error occurred during payment. Call get transaction detail"), which has the same meaning.
 
 For an anomaly, **do not simply charge again**. Follow these steps:
 

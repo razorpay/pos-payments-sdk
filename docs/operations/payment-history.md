@@ -87,7 +87,7 @@ The response contains an array of the payments that match. The structure is:
 
 The block is a schematic, not valid JSON: each quoted sentence stands for the fields of that object. The `txn` object has the same fields as in the [Pay](../payments/pay.md) sample.
 
-Failure: the usual `fail` envelope. A general error in this call is `EZECLI_323010` ("Error occurred in Transaction History").
+Failure: the usual `fail` envelope. A general error in this call is `RZPCLI_323010` ("Error occurred in Transaction History").
 
 ## Handling the result
 

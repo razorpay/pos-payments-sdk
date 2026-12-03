@@ -123,7 +123,7 @@ Failure:
 {
     "status": "fail",
     "error": {
-        "code": "EZETAP_1000008",
+        "code": "RZP_1000008",
         "message": "Expired Card / Invalid Expiration Date. Please use a valid card."
     }
 }
@@ -159,5 +159,5 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 ## Notes
 
-- For QR code payments SDK 4.01 returns success only when the response carries a transaction id and the status `AUTHORIZED`. If not, you get `EZECLI_323037` ("Error occurred during payment. Call get transaction detail"). The payment may have been started: do not start a second one. Fetch the first one with [Fetch payment details](../operations/payment-details.md) using your `reference1`.
+- For QR code payments SDK 4.01 returns success only when the response carries a transaction id and the status `AUTHORIZED`. If not, you get `RZPCLI_323037` ("Error occurred during payment. Call get transaction detail"). The payment may have been started: do not start a second one. Fetch the first one with [Fetch payment details](../operations/payment-details.md) using your `reference1`.
 - If the response never arrives, use [Check for an incomplete payment](../operations/check-incomplete-payment.md).

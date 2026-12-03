@@ -108,7 +108,7 @@ Test your integration in `DEMO` first. When Razorpay POS has verified it, switch
 
 ## Why do some names still say "Eze" or "Ezetap"?
 
-The SDK was originally built under the Ezetap name. From 4.01 the class you call is `com.eze.api.RazorpayAPI`. The former class, `com.eze.api.EzeAPI`, is still in the library as a deprecated alias that forwards every call, so existing code keeps working; use `RazorpayAPI` in new code. A few names keep their original form because changing them would break existing apps: the packages `com.eze.api` and `com.ezetap.sdk`, the SDK activity `EzeAPIActivity`, the Razorpay POS App ids `com.ezetap.service.*` and the error codes. Your code must use those names as they are. Everything else - documentation, samples, file names - uses the Razorpay name. See [naming](docs/naming.md).
+The SDK was originally built under the Ezetap name. From 4.01 the class you call is `com.eze.api.RazorpayAPI`. The former class, `com.eze.api.EzeAPI`, is still in the library as a deprecated alias that forwards every call, so existing code keeps working; use `RazorpayAPI` in new code. A few names keep their original form because changing them would break existing apps: the packages `com.eze.api` and `com.ezetap.sdk`, the SDK activity `EzeAPIActivity`, and the Razorpay POS App ids `com.ezetap.service.*`. Your code must use those names as they are. From 4.01 the error codes start with `RZP_` and `RZPCLI_`. Everything else - documentation, samples, file names - uses the Razorpay name. See [naming](docs/naming.md).
 
 ## Support
 

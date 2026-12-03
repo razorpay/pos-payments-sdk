@@ -44,7 +44,7 @@ Success:
 }
 ```
 
-Failure: the usual `fail` envelope. A general error in this call is `EZECLI_323018` ("Error occurred in PRINT RECEIPT").
+Failure: the usual `fail` envelope. A general error in this call is `RZPCLI_323018` ("Error occurred in PRINT RECEIPT").
 
 ## Print a custom receipt
 
@@ -113,7 +113,7 @@ Success:
 }
 ```
 
-Failure: the usual `fail` envelope. A general error in this call is `EZECLI_323019` ("Error occurred in PRINT BITMAP").
+Failure: the usual `fail` envelope. A general error in this call is `RZPCLI_323019` ("Error occurred in PRINT BITMAP").
 
 ## Handling the result
 

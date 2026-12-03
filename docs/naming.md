@@ -20,7 +20,6 @@ From SDK 4.01 the class you call has the Razorpay name. Other names are fixed in
 | `com.ezetap.service.demo`, `com.ezetap.service.prod`, `com.ezetap.service.rzp` | `<queries>` in the merged manifest, and the app list on the device | The package ids of the Razorpay POS App on the devices. See below |
 | `<package>.EZESERV` | The intent that the SDK sends to the POS App | The action name the POS App answers to |
 | `appKey`, `demoAppKey`, `prodAppKey`, `appMode`, `jsonReqData`, `txnId`, `response` and the other field and extra names | Your request and response JSON, and the intent extra `response` | The names the SDK and the POS App read and write |
-| `EZETAP_0000xxx`, `EZETAP_1000xxx`, `EZECLI_3230xx`, `ERROR_3230xx` | `error.code` in every failed response | Codes returned by the servers and the SDK. See [Error codes](errors.md) |
 | `demo.ezetap.com`, `www.ezetap.com`, `sandbox.ezetap.com` (and other `*.ezetap.com` hosts) | The demo portal, the production endpoints | These are live hostnames. They keep working under these names |
 
 ### The POS App package ids
@@ -42,6 +41,7 @@ The SDK's manifest lists these ids in `<queries>`, so that the SDK can see the P
 | The repository `ezetap/android-payments-sdk` | `razorpay/pos-payments-sdk` |
 | SDK files `ezetapandroidsdk_<version>.aar` and `ezetapandroidsdk-<version>.aar` | `razorpay-pos-payments-sdk-<version>.aar` from 4.01; 3.x files were named `razorpay-pos-sdk-<version>.aar`. See [`releases/`](../releases/README.md) |
 | The class `com.eze.api.EzeAPI` | `com.eze.api.RazorpayAPI` from 4.01. `EzeAPI` remains as a deprecated alias (see above) |
+| Error codes `EZETAP_0000xxx`, `EZETAP_1000xxx`, `EZECLI_3230xx` and `ERROR_323024` | `RZP_0000xxx`, `RZP_1000xxx` and `RZPCLI_3230xx` from 4.01, with the same digits. See [Error codes](errors.md) |
 | The product names "Ezetap SDK" and "Ezetap Service Application" | "Razorpay POS SDK" and "Razorpay POS App" |
 | Sample app id | `com.razorpay.pos.sdk.sample`. See the [sample](../samples/android-native/) |
 | The partner documentation portal | The pages in this `docs/` folder |
@@ -55,6 +55,6 @@ The SDK's manifest lists these ids in `<queries>`, so that the SDK can see the P
 - In the error codes.
 - On the device: the POS App packages `com.ezetap.service.*`.
 - In the text of some server error messages, which can still mention the former product name.
-- In the text of some SDK messages, which call the Razorpay POS App the "service app" (for example the message of `EZECLI_323003`, and the title of the dialog "Razorpay POS Service App Required"). The messages are part of the SDK library, so this documentation quotes them as they are.
+- In the text of some SDK messages, which call the Razorpay POS App the "service app" (for example the message of `RZPCLI_323003`, and the title of the dialog "Razorpay POS Service App Required"). The messages are part of the SDK library, so this documentation quotes them as they are.
 
 None of this affects how the SDK works.

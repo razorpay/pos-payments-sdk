@@ -96,7 +96,7 @@ The response contains an array of the payments that match. The `data` field is a
 
 The block is a schematic, not valid JSON: each quoted sentence stands for the fields of that object. The `txn` object has the same fields as in the [Pay](../payments/pay.md) sample.
 
-Failure: the usual `fail` envelope. A general error in this call is `EZECLI_323011` ("Error occurred in get Transaction Detail").
+Failure: the usual `fail` envelope. A general error in this call is `RZPCLI_323011` ("Error occurred in get Transaction Detail").
 
 ## Handling the result
 

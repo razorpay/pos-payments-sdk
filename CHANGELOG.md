@@ -5,15 +5,16 @@ All notable changes to the released SDK versions. Dates are the dates each versi
 ## 4.01 - 2026-12-03
 
 ### Changed
+- Error codes now start with `RZP_` (server codes, formerly `EZETAP_`) and `RZPCLI_` (SDK codes, formerly `EZECLI_`, and `ERROR_323024`). The digits are unchanged: `EZETAP_1000008` is now `RZP_1000008` and `EZECLI_323049` is `RZPCLI_323049`. The `EzetapErrors` constants return the new codes. See [Error codes](docs/errors.md).
 - The class to call is now `com.eze.api.RazorpayAPI`, with the same methods and signatures as `EzeAPI`. `com.eze.api.EzeAPI` remains as a deprecated alias that forwards every call, so existing code compiles and works unchanged; use `RazorpayAPI` in new code. Package names (`com.eze.api`, `com.ezetap.sdk`) and the Razorpay POS App ids (`com.ezetap.service.*`) are unchanged. See [naming](docs/naming.md).
 - The file is now named `razorpay-pos-payments-sdk-4.01.aar`.
 - Built for Android 14 (API 34). The minimum SDK level is still 15.
-- The Razorpay POS App must already be installed on the device. If it is missing, the call now ends with an error instead of waiting: new error `EZECLI_323049` ("Razorpay POS App is not installed on this device"). On a phone with `playStoreHosting` set to `true`, the SDK first shows a dialog that opens the POS App's page on Google Play; if the user cancels it, the call returns `EZECLI_323003`. See [Initialize](docs/initialize.md#when-the-pos-app-is-missing).
+- The Razorpay POS App must already be installed on the device. If it is missing, the call now ends with an error instead of waiting: new error `RZPCLI_323049` ("Razorpay POS App is not installed on this device"). On a phone with `playStoreHosting` set to `true`, the SDK first shows a dialog that opens the POS App's page on Google Play; if the user cancels it, the call returns `RZPCLI_323003`. See [Initialize](docs/initialize.md#when-the-pos-app-is-missing).
 - The SDK no longer writes request or response data, app keys, passwords or session cookies to Logcat.
 - The SDK no longer needs `androidx.core`.
 
 ### Added
-- Methods `checkPrinterStatus`, `dqrTransaction`, `getSoundBoxDeviceInfo`, `initializeSDK`, `invokeBatteryOptimizations`, `printPendingSQRChargeSlips`, `showAllEmiByRazorPay` and `updateSession`, and error codes `EZECLI_323044` to `EZECLI_323049`. See the [API reference](docs/api-reference.md) and [Error codes](docs/errors.md).
+- Methods `checkPrinterStatus`, `dqrTransaction`, `getSoundBoxDeviceInfo`, `initializeSDK`, `invokeBatteryOptimizations`, `printPendingSQRChargeSlips`, `showAllEmiByRazorPay` and `updateSession`, and error codes `RZPCLI_323044` to `RZPCLI_323049`. See the [API reference](docs/api-reference.md) and [Error codes](docs/errors.md).
 
 ### Removed
 - The SDK no longer downloads, installs or updates the Razorpay POS App. `checkForUpdates` and `installApk` are removed, and so are the file provider (`EzetapFileProvider` and its `provider_paths` resource) and the storage permissions. If your manifest declares `com.ezetap.sdk.EzetapFileProvider` from older instructions, remove it. The install-related error constants stay in `EzetapErrors`, deprecated, so existing code still compiles.
