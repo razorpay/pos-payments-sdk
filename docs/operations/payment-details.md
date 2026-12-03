@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.getTransaction()` retrieves the details of a payment by the reference you gave when you took it.
+`RazorpayAPI.getTransaction()` retrieves the details of a payment by the reference you gave when you took it.
 
 ## When to use
 
@@ -11,16 +11,16 @@ After a payment, when you want to check its status, show the payment information
 ## Request
 
 ```java
-EzeAPI.getTransaction(Context context, int requestCode, JSONObject request);
+RazorpayAPI.getTransaction(Context context, int requestCode, JSONObject request);
 ```
 
-> **Note.** The third argument is a `JSONObject`. SDK 3.13 has no form that takes a `String`: a call such as `getTransaction(this, code, "Reference number")` does not compile.
+> **Note.** The third argument is a `JSONObject`. SDK 4.01 has no form that takes a `String`: a call such as `getTransaction(this, code, "Reference number")` does not compile.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `options.references.additionalReferences` | array of strings | Yes, to look a payment up | The reference number(s) to look up. These are the values you passed as `reference1` when you took the payment. |
-| `doStopPayment` | boolean | No | Read by SDK 3.13. |
-| `fetchAllTransaction` | boolean | No | Read by SDK 3.13. |
+| `doStopPayment` | boolean | No | Read by SDK 4.01. |
+| `fetchAllTransaction` | boolean | No | Read by SDK 4.01. |
 
 Example:
 
@@ -49,7 +49,7 @@ private void getPaymentDetails(String reference1) throws JSONException {
     JSONObject request = new JSONObject();
     request.put("options", options);
 
-    EzeAPI.getTransaction(this, REQUEST_CODE_GET_TXN, request);
+    RazorpayAPI.getTransaction(this, REQUEST_CODE_GET_TXN, request);
 }
 ```
 
@@ -130,5 +130,5 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 ## Notes
 
 - Use a unique `reference1` for every payment so that the lookup returns the payment you mean. See [Pay](../payments/pay.md).
-- SDK 3.13 reads the reference numbers from `options.references.additionalReferences`; the number to look up is the one you passed as `reference1`. If a lookup returns nothing, test it on the demo environment and ask Razorpay POS support.
+- SDK 4.01 reads the reference numbers from `options.references.additionalReferences`; the number to look up is the one you passed as `reference1`. If a lookup returns nothing, test it on the demo environment and ask Razorpay POS support.
 - To search by user and date instead, use [Fetch payment history](payment-history.md).

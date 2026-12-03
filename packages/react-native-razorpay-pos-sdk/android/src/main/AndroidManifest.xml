@@ -1,5 +1,0 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          package="com.razorpay.pos.reactnative">
-    <!-- Nothing to declare: EzeAPIActivity, the file provider and the <queries> for the POS App
-         come from the SDK AAR through manifest merging. -->
-</manifest>

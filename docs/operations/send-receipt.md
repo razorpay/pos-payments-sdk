@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.sendReceipt()` sends the e-receipt of a payment to the customer, by SMS or e-mail.
+`RazorpayAPI.sendReceipt()` sends the e-receipt of a payment to the customer, by SMS or e-mail.
 
 ## When to use
 
@@ -11,7 +11,7 @@ After a payment, to resend a receipt, or when your flow collects the customer's 
 ## Request
 
 ```java
-EzeAPI.sendReceipt(Context context, int requestCode, JSONObject request);
+RazorpayAPI.sendReceipt(Context context, int requestCode, JSONObject request);
 ```
 
 | Field | Type | Required | Description |
@@ -20,7 +20,7 @@ EzeAPI.sendReceipt(Context context, int requestCode, JSONObject request);
 | `mobileNo` | string | See note | The customer's mobile number, for an SMS. |
 | `email` | string | See note | The customer's e-mail address. |
 
-Send at least one of `mobileNo` and `email`. SDK 3.13 rejects the call if both are missing (`EZECLI_323026`, "Please fill the mobile number") and if `email` is not a valid address (`ERROR_323024`, "Email is invalid").
+Send at least one of `mobileNo` and `email`. SDK 4.01 rejects the call if both are missing (`EZECLI_323026`, "Please fill the mobile number") and if `email` is not a valid address (`ERROR_323024`, "Email is invalid").
 
 Example:
 
@@ -40,7 +40,7 @@ private void sendReceipt(String txnId) throws JSONException {
     jsonRequest.put("mobileNo", "1234567890");
     jsonRequest.put("email", "abc@xyz.com");
     jsonRequest.put("txnId", txnId);
-    EzeAPI.sendReceipt(this, REQUEST_CODE_SEND_RECEIPT, jsonRequest);
+    RazorpayAPI.sendReceipt(this, REQUEST_CODE_SEND_RECEIPT, jsonRequest);
 }
 ```
 

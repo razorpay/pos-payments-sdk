@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.cashTransaction()` records a payment that the customer made in cash. Razorpay POS records the payment and returns a receipt.
+`RazorpayAPI.cashTransaction()` records a payment that the customer made in cash. Razorpay POS records the payment and returns a receipt.
 
 ## When to use
 
@@ -13,7 +13,7 @@ Call [`initialize`](../initialize.md) first.
 ## Request
 
 ```java
-EzeAPI.cashTransaction(Context context, int requestCode, JSONObject request);
+RazorpayAPI.cashTransaction(Context context, int requestCode, JSONObject request);
 ```
 
 | Field | Type | Required | Description |
@@ -84,7 +84,7 @@ private void doCashTxn() throws JSONException {
     jsonRequest.put("amount", "123");
     jsonRequest.put("options", jsonOptionalParams);
 
-    EzeAPI.cashTransaction(this, REQUEST_CODE_CASH, jsonRequest);
+    RazorpayAPI.cashTransaction(this, REQUEST_CODE_CASH, jsonRequest);
 }
 ```
 

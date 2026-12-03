@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.checkForIncompleteTransaction()` checks whether the user has a payment that was started but never completed. If it finds one, the Razorpay POS App tells the user about it. If the payment succeeded, the call returns all its details.
+`RazorpayAPI.checkForIncompleteTransaction()` checks whether the user has a payment that was started but never completed. If it finds one, the Razorpay POS App tells the user about it. If the payment succeeded, the call returns all its details.
 
 ## When to use
 
@@ -25,17 +25,17 @@ Razorpay POS strongly recommends that you call this API. The SDK also checks for
 ## Request
 
 ```java
-EzeAPI.checkForIncompleteTransaction(Context context, int requestCode);
-EzeAPI.checkForIncompleteTransaction(Context context, int requestCode, JSONObject request);
+RazorpayAPI.checkForIncompleteTransaction(Context context, int requestCode);
+RazorpayAPI.checkForIncompleteTransaction(Context context, int requestCode, JSONObject request);
 ```
 
-The call has no request fields. Use the first form. The second form takes a `JSONObject`; SDK 3.13 ignores its content (and accepts `null`).
+The call has no request fields. Use the first form. The second form takes a `JSONObject`; SDK 4.01 ignores its content (and accepts `null`).
 
 ```java
 private static final int REQUEST_CODE_CHECK_INCOMPLETE = 10010;
 
 private void checkIncomplete() {
-    EzeAPI.checkForIncompleteTransaction(this, REQUEST_CODE_CHECK_INCOMPLETE);
+    RazorpayAPI.checkForIncompleteTransaction(this, REQUEST_CODE_CHECK_INCOMPLETE);
 }
 ```
 
@@ -155,7 +155,7 @@ For example, if the pending payment was a card payment:
 }
 ```
 
-When there is no pending payment, the call still succeeds. SDK 3.13 then returns a `message` instead of a transaction (for example `Incomplete txn check completed successfully. No pending transaction available.`). Look for `result.txn` before you use it.
+When there is no pending payment, the call still succeeds. SDK 4.01 then returns a `message` instead of a transaction (for example `Incomplete txn check completed successfully. No pending transaction available.`). Look for `result.txn` before you use it.
 
 Failure:
 

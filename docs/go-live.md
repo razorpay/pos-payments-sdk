@@ -30,7 +30,7 @@ request.put("userName", "<USER_ID>");
 request.put("currencyCode", "INR");
 request.put("captureSignature", "false");
 request.put("prepareDevice", "false");
-EzeAPI.initialize(this, REQUEST_CODE_INITIALIZE, request);
+RazorpayAPI.initialize(this, REQUEST_CODE_INITIALIZE, request);
 ```
 
 ## Notes

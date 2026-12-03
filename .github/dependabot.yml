@@ -6,27 +6,3 @@ updates:
       interval: daily
       time: "04:00"
       timezone: Asia/Calcutta
-  - package-ecosystem: gradle
-    directory: "/samples/cordova"
-    schedule:
-      interval: daily
-      time: "04:00"
-      timezone: Asia/Calcutta
-  - package-ecosystem: npm
-    directory: "/samples/react-native"
-    schedule:
-      interval: daily
-      time: "04:00"
-      timezone: Asia/Calcutta
-  - package-ecosystem: npm
-    directory: "/packages/react-native-razorpay-pos-sdk"
-    schedule:
-      interval: daily
-      time: "04:00"
-      timezone: Asia/Calcutta
-  - package-ecosystem: pub
-    directory: "/samples/flutter"
-    schedule:
-      interval: daily
-      time: "04:00"
-      timezone: Asia/Calcutta

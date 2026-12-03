@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.walletTransaction()` takes a payment from a customer's wallet.
+`RazorpayAPI.walletTransaction()` takes a payment from a customer's wallet.
 
 ## When to use
 
@@ -13,7 +13,7 @@ Call [`initialize`](../initialize.md) first.
 ## Request
 
 ```java
-EzeAPI.walletTransaction(Context context, int requestCode, JSONObject request);
+RazorpayAPI.walletTransaction(Context context, int requestCode, JSONObject request);
 ```
 
 | Field | Type | Required | Description |
@@ -80,7 +80,7 @@ private void doWalletTxn() throws JSONException {
     jsonRequest.put("amount", "123");
     jsonRequest.put("options", jsonOptionalParams);
 
-    EzeAPI.walletTransaction(this, REQUEST_CODE_WALLET, jsonRequest);
+    RazorpayAPI.walletTransaction(this, REQUEST_CODE_WALLET, jsonRequest);
 }
 ```
 

@@ -1,6 +1,6 @@
 # Razorpay POS Payment SDK
 
-Accept card, UPI, QR and wallet payments from your own app on a Razorpay POS device. Build your app natively for Android, or with Cordova, React Native or Flutter.
+Accept card, UPI, QR and wallet payments from your own Android app on a Razorpay POS device.
 
 Your app calls a few SDK methods. The SDK hands the payment over to the **Razorpay POS App** on the device, which talks to the card reader and to Razorpay, and returns the result to your app.
 
@@ -10,23 +10,16 @@ Your app  ──►  SDK (.aar)  ──►  Razorpay POS App  ──►  card re
    └────────── result in onActivityResult ┘
 ```
 
-## Platforms
+## Platform
 
-The SDK is an Android library, so it runs on a Razorpay POS terminal or on an Android phone with the Razorpay POS App. Pick the guide for the way your app is built:
+The SDK is a native Android library for apps written in Java or Kotlin. It runs on a Razorpay POS terminal or on an Android phone with the Razorpay POS App. Follow the [quick start](#quick-start-native-android) below, then [Getting started](docs/getting-started.md). The [Android native sample](samples/android-native) is a complete, working app.
 
-| Your app is built with | Guide | Sample app |
-|---|---|---|
-| Native Android (Java or Kotlin) | [Quick start](#quick-start-native-android) below, then [Getting started](docs/getting-started.md) | [`samples/android-native`](samples/android-native) |
-| Apache Cordova | [Cordova](docs/platforms/cordova.md): the `EzeAPIPlugin` bridge comes with the SDK | [`samples/cordova`](samples/cordova) |
-| React Native | [React Native](docs/platforms/react-native.md): the wrapper is in [`packages/react-native-razorpay-pos-sdk`](packages/react-native-razorpay-pos-sdk) | [`samples/react-native`](samples/react-native) |
-| Flutter | [Flutter](docs/platforms/flutter.md): uses the pub.dev package `ezetap_sdk` | [`samples/flutter`](samples/flutter) |
-
-Every platform uses the same request and response fields, so the [documentation](docs/README.md) of each call applies to all of them. There is no iOS version: Razorpay POS devices run Android.
+There is no iOS version: Razorpay POS devices run Android.
 
 ## Quick start (native Android)
 
 1. **Get credentials.** Ask Razorpay POS for a demo app key (testing) and, later, a production app key.
-2. **Add the SDK.** Download [`razorpay-pos-sdk-3.13.aar`](releases/3.13/razorpay-pos-sdk-3.13.aar) into your app's `libs/` folder and add:
+2. **Add the SDK.** Download [`razorpay-pos-payments-sdk-4.01.aar`](releases/4.01/razorpay-pos-payments-sdk-4.01.aar) into your app's `libs/` folder and add:
 
    ```gradle
    // settings.gradle or the project's build.gradle
@@ -34,8 +27,7 @@ Every platform uses the same request and response fields, so the [documentation]
 
    // app/build.gradle
    dependencies {
-       implementation(name: 'razorpay-pos-sdk-3.13', ext: 'aar')
-       implementation 'androidx.core:core:1.9.0'   // the SDK needs it; an AAR does not bring its own dependencies
+       implementation(name: 'razorpay-pos-payments-sdk-4.01', ext: 'aar')
    }
    ```
 
@@ -52,7 +44,7 @@ Every platform uses the same request and response fields, so the [documentation]
            .put("currencyCode", "INR")
            .put("captureSignature", "false")
            .put("prepareDevice", "false");
-   EzeAPI.initialize(this, REQUEST_CODE_INITIALIZE, request);
+   RazorpayAPI.initialize(this, REQUEST_CODE_INITIALIZE, request);
    ```
 4. **Take a payment:**
 
@@ -61,7 +53,7 @@ Every platform uses the same request and response fields, so the [documentation]
    JSONObject request = new JSONObject()
            .put("amount", 100.00)
            .put("options", new JSONObject().put("references", references));
-   EzeAPI.pay(this, REQUEST_CODE_PAY, request);
+   RazorpayAPI.pay(this, REQUEST_CODE_PAY, request);
    ```
 5. **Read the result** in `onActivityResult`. A payment is complete only when `result.txn.status` is `AUTHORIZED`:
 
@@ -86,29 +78,24 @@ A complete, runnable version of this is the [Android native sample](samples/andr
 
 ## Requirements
 
-* A Razorpay POS device, or an Android phone with the Razorpay POS App
+* A Razorpay POS device, or an Android phone with the Razorpay POS App installed (the SDK does not install it)
 * Android 5.0 (API 21) or higher
 * A demo app key to test; a production app key to go live
 * An internet connection on the device
-* For Cordova, React Native or Flutter: the prerequisites in the [platform guide](#platforms) and in the sample's README
 
 ## What is in this repository
 
 | Folder | Contents |
 |---|---|
-| [`releases/`](releases/README.md) | The SDK binaries (`.aar`) for every version, with checksums |
+| [`releases/`](releases/README.md) | The SDK binary (`.aar`), with its checksum |
 | [`docs/`](docs/README.md) | Step-by-step guides and the API reference |
 | [`samples/android-native/`](samples/android-native) | **Start here.** Smallest working Android app |
-| [`samples/cordova/`](samples/cordova) | Cordova sample and a full-feature native reference |
-| [`samples/react-native/`](samples/react-native) | React Native sample |
-| [`samples/flutter/`](samples/flutter) | Flutter sample |
-| [`packages/react-native-razorpay-pos-sdk/`](packages/react-native-razorpay-pos-sdk) | React Native wrapper around the SDK |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each SDK version |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | How to propose a change, and how to report a vulnerability |
 
 ## Versions
 
-The current version is **3.13**. Earlier versions stay in [`releases/`](releases/README.md) only so that existing apps can still be rebuilt; start new integrations on 3.13. See the [changelog](CHANGELOG.md).
+The current version is **4.01**; the file is in [`releases/`](releases/README.md). Upgrading from 3.x: replace the `.aar` and update the file name in your Gradle dependency. Code that calls `EzeAPI` keeps working, but the SDK no longer installs the POS App. See the [changelog](CHANGELOG.md).
 
 ## Environments
 
@@ -121,7 +108,7 @@ Test your integration in `DEMO` first. When Razorpay POS has verified it, switch
 
 ## Why do some names still say "Eze" or "Ezetap"?
 
-The SDK was originally built under the Ezetap name, and the compiled library keeps its original class and package names (`com.eze.api.EzeAPI`, `com.ezetap.sdk`, the `EzetapFileProvider`, the `com.ezetap.service.*` app ids). Your code must use those names. Everything else - documentation, samples, file names - uses the Razorpay name, except the pub.dev package `ezetap_sdk` that the Flutter sample depends on. See [naming](docs/naming.md).
+The SDK was originally built under the Ezetap name. From 4.01 the class you call is `com.eze.api.RazorpayAPI`. The former class, `com.eze.api.EzeAPI`, is still in the library as a deprecated alias that forwards every call, so existing code keeps working; use `RazorpayAPI` in new code. A few names keep their original form because changing them would break existing apps: the packages `com.eze.api` and `com.ezetap.sdk`, the SDK activity `EzeAPIActivity`, the Razorpay POS App ids `com.ezetap.service.*` and the error codes. Your code must use those names as they are. Everything else - documentation, samples, file names - uses the Razorpay name. See [naming](docs/naming.md).
 
 ## Support
 

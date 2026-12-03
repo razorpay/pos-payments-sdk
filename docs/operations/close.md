@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.close()` ends the SDK session. It clears the configuration that `initialize` set, closes the connection to the server, releases the device and exits the SDK. It is the inverse of [`initialize`](../initialize.md).
+`RazorpayAPI.close()` ends the SDK session. It clears the configuration that `initialize` set, closes the connection to the server, releases the device and exits the SDK. It is the inverse of [`initialize`](../initialize.md).
 
 ## When to use
 
@@ -11,7 +11,7 @@ Call it before the user logs out of your app, or before your app exits. It is th
 ## Request
 
 ```java
-EzeAPI.close(Context context, int requestCode);
+RazorpayAPI.close(Context context, int requestCode);
 ```
 
 The call has no request fields.
@@ -20,7 +20,7 @@ The call has no request fields.
 private static final int REQUEST_CODE_CLOSE = 10003;
 
 private void closeSdk() {
-    EzeAPI.close(this, REQUEST_CODE_CLOSE);
+    RazorpayAPI.close(this, REQUEST_CODE_CLOSE);
 }
 ```
 

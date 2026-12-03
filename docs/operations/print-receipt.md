@@ -4,8 +4,8 @@
 
 Two calls print on a device that has a printer:
 
-- `EzeAPI.printReceipt()` prints the Razorpay POS receipt (charge slip) of a payment.
-- `EzeAPI.printBitmap()` prints an image that you supply, for example a custom receipt or invoice.
+- `RazorpayAPI.printReceipt()` prints the Razorpay POS receipt (charge slip) of a payment.
+- `RazorpayAPI.printBitmap()` prints an image that you supply, for example a custom receipt or invoice.
 
 ## When to use
 
@@ -16,7 +16,7 @@ Razorpay POS has a range of Android devices with a built-in printer (for example
 ### Request
 
 ```java
-EzeAPI.printReceipt(Context context, int requestCode, String transactionId);
+RazorpayAPI.printReceipt(Context context, int requestCode, String transactionId);
 ```
 
 | Argument | Type | Required | Description |
@@ -29,7 +29,7 @@ The call takes the transaction id directly, not a JSON object.
 private static final int REQUEST_CODE_PRINT_RECEIPT = 10028;
 
 private void printReceipt(String txnId) {
-    EzeAPI.printReceipt(this, REQUEST_CODE_PRINT_RECEIPT, txnId);   // for example "191216054644229E010183561"
+    RazorpayAPI.printReceipt(this, REQUEST_CODE_PRINT_RECEIPT, txnId);   // for example "191216054644229E010183561"
 }
 ```
 
@@ -51,13 +51,13 @@ Failure: the usual `fail` envelope. A general error in this call is `EZECLI_3230
 ### Request
 
 ```java
-EzeAPI.printBitmap(Context context, int requestCode, JSONObject request);
+RazorpayAPI.printBitmap(Context context, int requestCode, JSONObject request);
 ```
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `image.imageData` | string | Yes | The image, Base64-encoded. |
-| `image.imageType` | string | Yes | The image format: `JPEG`. SDK 3.13 also recognises `PNG` and `WEBP`. |
+| `image.imageType` | string | Yes | The image format: `JPEG`. SDK 4.01 also recognises `PNG` and `WEBP`. |
 | `image.height` | string | No | Optional. |
 | `image.weight` | string | No | Optional. Spelled `weight`; keep that spelling. |
 
@@ -89,7 +89,7 @@ private void printCustomReceipt(Bitmap bitmap) throws JSONException {
     JSONObject jsonRequest = new JSONObject();
     jsonRequest.put("image", jsonImageObj);
 
-    EzeAPI.printBitmap(this, REQUEST_CODE_PRINT_BITMAP, jsonRequest);
+    RazorpayAPI.printBitmap(this, REQUEST_CODE_PRINT_BITMAP, jsonRequest);
 }
 
 // One way to build the Base64 string

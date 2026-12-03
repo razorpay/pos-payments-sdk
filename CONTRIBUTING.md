@@ -1,6 +1,6 @@
 # Contributing
 
-This repository distributes the Razorpay POS SDK binaries, the documentation and the sample apps. The SDK source code is maintained elsewhere, so changes here are limited to documentation, samples and release files.
+This repository distributes the Razorpay POS SDK binaries, the documentation and the Android sample app. The SDK source code is maintained elsewhere, so changes here are limited to documentation, samples and release files.
 
 ## Questions and problems
 
@@ -21,8 +21,8 @@ Conventions:
 
 ## Adding an SDK release (maintainers)
 
-1. Copy the unchanged binary from the SDK build to `releases/<version>/razorpay-pos-sdk-<version>.aar`.
-2. Add its checksum to `releases/SHA256SUMS` (`cd releases && shasum -a 256 <version>/razorpay-pos-sdk-<version>.aar >> SHA256SUMS`) and add a row to the table in [`releases/README.md`](releases/README.md).
+1. Copy the unchanged binary from the SDK build to `releases/<version>/razorpay-pos-payments-sdk-<version>.aar`.
+2. Add its checksum to `releases/SHA256SUMS` (`cd releases && shasum -a 256 <version>/razorpay-pos-payments-sdk-<version>.aar >> SHA256SUMS`) and add a row to the table in [`releases/README.md`](releases/README.md).
 3. Add the release notes to [`CHANGELOG.md`](CHANGELOG.md).
 4. If the public API changed, update [`docs/api-reference.md`](docs/api-reference.md) and the affected pages, and the current version stated in [`README.md`](README.md) and [`docs/README.md`](docs/README.md).
-5. Check that the samples still build against the new version (for the native sample: `./gradlew :app:assembleDebug` in `samples/android-native`).
+5. Check that the sample still builds against the new version (`./gradlew :app:assembleDebug` in `samples/android-native`).

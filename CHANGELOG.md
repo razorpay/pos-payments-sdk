@@ -2,6 +2,29 @@
 
 All notable changes to the released SDK versions. Dates are the dates each version was first published. Versions without published release notes list only what is known.
 
+## 4.01 - 2026-12-03
+
+### Changed
+- The class to call is now `com.eze.api.RazorpayAPI`, with the same methods and signatures as `EzeAPI`. `com.eze.api.EzeAPI` remains as a deprecated alias that forwards every call, so existing code compiles and works unchanged; use `RazorpayAPI` in new code. Package names (`com.eze.api`, `com.ezetap.sdk`) and the Razorpay POS App ids (`com.ezetap.service.*`) are unchanged. See [naming](docs/naming.md).
+- The file is now named `razorpay-pos-payments-sdk-4.01.aar`.
+- Built for Android 14 (API 34). The minimum SDK level is still 15.
+- The Razorpay POS App must already be installed on the device. If it is missing, the call now ends with an error instead of waiting: new error `EZECLI_323049` ("Razorpay POS App is not installed on this device"). On a phone with `playStoreHosting` set to `true`, the SDK first shows a dialog that opens the POS App's page on Google Play; if the user cancels it, the call returns `EZECLI_323003`. See [Initialize](docs/initialize.md#when-the-pos-app-is-missing).
+- The SDK no longer writes request or response data, app keys, passwords or session cookies to Logcat.
+- The SDK no longer needs `androidx.core`.
+
+### Added
+- Methods `checkPrinterStatus`, `dqrTransaction`, `getSoundBoxDeviceInfo`, `initializeSDK`, `invokeBatteryOptimizations`, `printPendingSQRChargeSlips`, `showAllEmiByRazorPay` and `updateSession`, and error codes `EZECLI_323044` to `EZECLI_323049`. See the [API reference](docs/api-reference.md) and [Error codes](docs/errors.md).
+
+### Removed
+- The SDK no longer downloads, installs or updates the Razorpay POS App. `checkForUpdates` and `installApk` are removed, and so are the file provider (`EzetapFileProvider` and its `provider_paths` resource) and the storage permissions. If your manifest declares `com.ezetap.sdk.EzetapFileProvider` from older instructions, remove it. The install-related error constants stay in `EzetapErrors`, deprecated, so existing code still compiles.
+
+### Fixed
+- Calls that fail validation (for example an empty `captureSignature`, or `prepareDevice` with a custom login) no longer go on to open the POS App after returning the error.
+- Balance calls now return an error when the POS App is not installed.
+
+### Repository
+- This repository now covers the native Android SDK only: samples, wrappers and guides for other frameworks were removed. Binaries of earlier versions were removed too; 4.01 is the only version published here.
+
 ## 3.13 - 2023-10-19
 - New error code `EZECLI_323037`.
 - Fix: POS App closing when the app is minimised.

@@ -2,16 +2,16 @@ package com.razorpay.pos.sdk.sample;
 
 import android.app.Activity;
 
-import com.eze.api.EzeAPI;
+import com.eze.api.RazorpayAPI;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
- * Thin wrapper around the Razorpay POS SDK: builds each JSON request and calls {@link EzeAPI}.
+ * Thin wrapper around the Razorpay POS SDK: builds each JSON request and calls {@link RazorpayAPI}.
  *
- * <p>Every SDK call has the same shape: {@code EzeAPI.<call>(activity, requestCode, request)}.
+ * <p>Every SDK call has the same shape: {@code RazorpayAPI.<call>(activity, requestCode, request)}.
  * The answer is delivered later to {@code Activity.onActivityResult} with the same request code,
  * so each call below uses its own code.
  */
@@ -46,7 +46,7 @@ final class PosSdk {
                 .put("currencyCode", "INR")
                 .put("captureSignature", "false")       // required: "true" asks for an on-screen signature
                 .put("prepareDevice", "false");         // "true" also prepares the card reader
-        EzeAPI.initialize(activity, REQ_INITIALIZE, request);
+        RazorpayAPI.initialize(activity, REQ_INITIALIZE, request);
     }
 
     /** Universal payment: the customer chooses card, UPI, QR... on the POS device. */
@@ -54,7 +54,7 @@ final class PosSdk {
         JSONObject references = new JSONObject().put("reference1", orderId); // must be unique per payment
         JSONObject options = new JSONObject().put("references", references);
         JSONObject request = new JSONObject().put("amount", amount).put("options", options);
-        EzeAPI.pay(activity, REQ_PAY, request);
+        RazorpayAPI.pay(activity, REQ_PAY, request);
     }
 
     /** Looks a payment up by the reference you sent in {@link #pay}. */
@@ -63,21 +63,21 @@ final class PosSdk {
                 .put("additionalReferences", new JSONArray().put(orderId));
         JSONObject request = new JSONObject()
                 .put("options", new JSONObject().put("references", references));
-        EzeAPI.getTransaction(activity, REQ_PAYMENT_DETAILS, request);
+        RazorpayAPI.getTransaction(activity, REQ_PAYMENT_DETAILS, request);
     }
 
     /** Cancels a same-day payment. Takes the transaction id returned by {@link #pay}. */
     void voidPayment(String txnId) {
-        EzeAPI.voidTransaction(activity, REQ_VOID, txnId);
+        RazorpayAPI.voidTransaction(activity, REQ_VOID, txnId);
     }
 
     /** Prints the payment receipt on printer-enabled POS devices. */
     void printReceipt(String txnId) {
-        EzeAPI.printReceipt(activity, REQ_PRINT_RECEIPT, txnId);
+        RazorpayAPI.printReceipt(activity, REQ_PRINT_RECEIPT, txnId);
     }
 
     /** Ends the SDK session. Call it when the user logs out of your app. */
     void close() {
-        EzeAPI.close(activity, REQ_CLOSE);
+        RazorpayAPI.close(activity, REQ_CLOSE);
     }
 }

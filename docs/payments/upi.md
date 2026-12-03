@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.upiTransaction()` takes a payment through UPI.
+`RazorpayAPI.upiTransaction()` takes a payment through UPI.
 
 ## When to use
 
@@ -13,7 +13,7 @@ Call [`initialize`](../initialize.md) first.
 ## Request
 
 ```java
-EzeAPI.upiTransaction(Context context, int requestCode, JSONObject request);
+RazorpayAPI.upiTransaction(Context context, int requestCode, JSONObject request);
 ```
 
 | Field | Type | Required | Description |
@@ -93,7 +93,7 @@ private void doUPITxn() throws JSONException {
     jsonRequest.put("upi", jsonUpi);
     jsonRequest.put("options", jsonOptionalParams);
 
-    EzeAPI.upiTransaction(this, REQUEST_CODE_UPI, jsonRequest);
+    RazorpayAPI.upiTransaction(this, REQUEST_CODE_UPI, jsonRequest);
 }
 ```
 
