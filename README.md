@@ -37,7 +37,7 @@ There is no iOS version: Razorpay POS devices run Android.
 
    Add the AAR to your app module. If your payment code is in one of your own library modules, use `compileOnly` with the same `files(...)` line there and keep `implementation` in the app module: Android Gradle Plugin cannot package a local `.aar` inside another library.
 
-   Nothing else is needed in your manifest: the SDK's activity, permissions and `<queries>` for the Razorpay POS App are merged automatically, and the SDK does not change your app's own attributes. The SDK keeps its own data in your app's no-backup storage, so it is never included in Android backups or device transfers, whatever your `android:allowBackup` setting.
+   Nothing else is needed in your manifest: the SDK's activity, permissions and `<queries>` for the Razorpay POS App are merged automatically, and the SDK does not change your app's own attributes. The SDK keeps login data in your app's private storage, so for an app that takes payments we recommend `android:allowBackup="false"`.
 3. **Initialize once**, after your user logs in:
 
    ```java
