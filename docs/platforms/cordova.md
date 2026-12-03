@@ -7,7 +7,7 @@ Use this page if your app is a hybrid app built with Apache Cordova on Android. 
 The SDK library contains a Cordova plugin class, `com.eze.api.EzeAPIPlugin`. Your JavaScript calls it with `cordova.exec`. The plugin starts the same SDK activity that a native app uses, and returns the SDK response to your JavaScript callbacks.
 
 ```
-JavaScript  -->  cordova.exec("EzeAPIPlugin", action, [request])  -->  SDK  -->  Razorpay POS Service App
+JavaScript  -->  cordova.exec("EzeAPIPlugin", action, [request])  -->  SDK  -->  Razorpay POS App
      ^                                                                                      |
      +------------------------------ response string ---------------------------------------+
 ```

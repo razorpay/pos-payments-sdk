@@ -116,5 +116,5 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 ## Notes
 
-- To show the history in the Service App's own screen instead, SDK 3.13 has `EzeAPI.displayTransactionHistory`: see the [API reference](../api-reference.md).
+- To show the history in the POS App's own screen instead, SDK 3.13 has `EzeAPI.displayTransactionHistory`: see the [API reference](../api-reference.md).
 - To fetch one payment by your reference, use [Fetch payment details](payment-details.md).

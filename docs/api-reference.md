@@ -20,7 +20,7 @@ A method with "-" in the Guide column exists in the library, but this documentat
 | `cardTransaction` | `public static void cardTransaction(android.content.Context, int, org.json.JSONObject)` | Take a card payment: sale, sale with cashback, or cash at POS. | [Card payment](payments/card.md) |
 | `cashTransaction` | `public static void cashTransaction(android.content.Context, int, org.json.JSONObject)` | Record a cash payment. | [Cash payment](payments/cash.md) |
 | `remotePayment` | `public static void remotePayment(android.content.Context, int, org.json.JSONObject)` | Start a remote payment: the customer pays through a link sent by SMS. | [Remote payment](payments/remote-pay.md) |
-| `displayTransactionHistory` | `public static void displayTransactionHistory(android.content.Context, int, org.json.JSONObject)` | Show the list of payments in the Service App. | - |
+| `displayTransactionHistory` | `public static void displayTransactionHistory(android.content.Context, int, org.json.JSONObject)` | Show the list of payments in the POS App. | - |
 | `searchTransaction` | `public static void searchTransaction(android.content.Context, int, org.json.JSONObject)` | List payments for a user and dates. | [Fetch payment history](operations/payment-history.md) |
 | `getTransaction` | `public static void getTransaction(android.content.Context, int, org.json.JSONObject)` | Fetch the details of a payment by reference. | [Fetch payment details](operations/payment-details.md) |
 | `checkForIncompleteTransaction` | `public static void checkForIncompleteTransaction(android.content.Context, int)` | Check for a payment that was started but not completed. | [Check for an incomplete payment](operations/check-incomplete-payment.md) |

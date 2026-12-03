@@ -31,7 +31,7 @@ EzeAPI.initialize(Context context, int requestCode, JSONObject request);
 | `userName` | Unique identifier of the user. Recommended: the user's mobile number. | Yes |
 | `captureSignature` | `"true"` or `"false"` (a string). Whether to capture an e-signature for payments. | Yes (see the note below) |
 | `prepareDevice` | `"true"` or `"false"` (a string). Whether to prepare the device at initialize. If you leave it out, the SDK uses `true`. | No |
-| `playStoreHosting` | `true` or `false` (a boolean). For phones on which the Service App is installed from Google Play. See [`playStoreHosting`](#playstorehosting). | No |
+| `playStoreHosting` | `true` or `false` (a boolean). For phones on which the POS App is installed from Google Play. See [`playStoreHosting`](#playstorehosting). | No |
 
 Which fields you must send, by mode:
 
@@ -41,7 +41,7 @@ Which fields you must send, by mode:
 | `prodAppKey` | Required | Required |
 | `demoAppKey` | Required | Not used (if you send it, it must not be empty) |
 
-> **Note.** `prodAppKey` and `captureSignature` are required in every mode: with the default app-key login, SDK 3.13 rejects the call with `EZECLI_323007` when either is missing, whatever the mode. Empty values are rejected too. If you do not have a production key yet, send a non-empty placeholder in `prodAppKey`: while `appMode` is not `PROD` the SDK does not send it to the Service App. Always send `demoAppKey` when you are not in `PROD` mode, because that is the key the SDK uses (see below).
+> **Note.** `prodAppKey` and `captureSignature` are required in every mode: with the default app-key login, SDK 3.13 rejects the call with `EZECLI_323007` when either is missing, whatever the mode. Empty values are rejected too. If you do not have a production key yet, send a non-empty placeholder in `prodAppKey`: while `appMode` is not `PROD` the SDK does not send it to the POS App. Always send `demoAppKey` when you are not in `PROD` mode, because that is the key the SDK uses (see below).
 
 Example, for testing:
 
@@ -83,9 +83,9 @@ SDK 3.13 also accepts `loginType`, `communicationChannel`, `deviceSerial`, `appI
 
 This is what SDK 3.13 does with `appMode`, the two app keys and `playStoreHosting`. It was checked in the library code.
 
-**1. The SDK picks the Service App from `appMode`.** The Service App is the app on the device that processes the payment. The SDK compares `appMode` with the text `PROD`, ignoring case:
+**1. The SDK picks the POS App from `appMode`.** The POS App is the app on the device that processes the payment. The SDK compares `appMode` with the text `PROD`, ignoring case:
 
-| `appMode` | Service App package the SDK calls |
+| `appMode` | POS App package the SDK calls |
 |---|---|
 | `PROD` | `com.ezetap.service.prod` |
 | any other value, for example `DEMO` | `com.ezetap.service.demo` |
@@ -94,30 +94,30 @@ The exception is `playStoreHosting`, below.
 
 **2. The SDK sends one app key, chosen by `appMode`.**
 
-| `appMode` | Key sent to the Service App |
+| `appMode` | Key sent to the POS App |
 |---|---|
 | `PROD` | `prodAppKey` |
 | any other value | `demoAppKey` |
 
 The SDK does not check that a key belongs to the mode you chose. It only checks that the values are present and not empty.
 
-**3. The SDK passes `appMode` on, unchanged.** The Service App receives the exact text you sent, together with the key, the merchant name and the currency. To choose the package and the key, the SDK distinguishes only `PROD` from everything else.
+**3. The SDK passes `appMode` on, unchanged.** The POS App receives the exact text you sent, together with the key, the merchant name and the currency. To choose the package and the key, the SDK distinguishes only `PROD` from everything else.
 
-**4. The Service App and the Razorpay POS servers do the rest.** They decide which environment processes the request and whether the key is valid. If the key does not match the environment, the call fails with a server error, typically `EZETAP_0000073` (invalid credentials).
+**4. The POS App and the Razorpay POS servers do the rest.** They decide which environment processes the request and whether the key is valid. If the key does not match the environment, the call fails with a server error, typically `EZETAP_0000073` (invalid credentials).
 
 What this means for you:
 
 - Use `DEMO` with your **demo** key while you test, and `PROD` with your **production** key when you go live. See [Go live](go-live.md).
 - Test with the demo device and the demo key you received. Do not test on a device that is set up for production: a payment made there is a real payment.
-- `initialize` does not prove that your key is valid when `prepareDevice` is `"false"`. In that case the SDK answers success after local checks only (the configuration is complete and the Service App is installed), without contacting the server. The server checks the key on the next call, usually the first payment. With `prepareDevice` `"true"`, the SDK passes the request on to the Service App at `initialize` time, which prepares the device, so your credentials are exercised earlier.
+- `initialize` does not prove that your key is valid when `prepareDevice` is `"false"`. In that case the SDK answers success after local checks only (the configuration is complete and the POS App is installed), without contacting the server. The server checks the key on the next call, usually the first payment. With `prepareDevice` `"true"`, the SDK passes the request on to the POS App at `initialize` time, which prepares the device, so your credentials are exercised earlier.
 
-> **Note.** Use `DEMO` for testing: your demo account lives in the demo environment. To the SDK, `SANDBOX` is just a value other than `PROD`: it targets the demo Service App and the text is passed on. Use `SANDBOX` only if Razorpay POS support tells you to. Other `appMode` values that exist in the library are for Razorpay-internal environments and are not for partners.
+> **Note.** Use `DEMO` for testing: your demo account lives in the demo environment. To the SDK, `SANDBOX` is just a value other than `PROD`: it targets the demo POS App and the text is passed on. Use `SANDBOX` only if Razorpay POS support tells you to. Other `appMode` values that exist in the library are for Razorpay-internal environments and are not for partners.
 
 ### `playStoreHosting`
 
-Set `playStoreHosting` to `true` only on an Android phone on which the Service App is installed from Google Play. In that case the SDK calls the Google Play Service App, `com.ezetap.service.rzp`, and `appMode` plays no part in choosing the package. The SDK still passes `appMode` and the key on.
+Set `playStoreHosting` to `true` only on an Android phone on which the POS App is installed from Google Play. In that case the SDK calls the Google Play build of the POS App, `com.ezetap.service.rzp`, and `appMode` plays no part in choosing the package. The SDK still passes `appMode` and the key on.
 
-On Razorpay POS terminals the SDK ignores `playStoreHosting`. It recognises PAX, Basewin, Telpo, Aisino and Verifone terminals. If the Service App is missing on a phone and `playStoreHosting` is `true`, the SDK shows the message "Install Razorpay Service App from the Play Store".
+On Razorpay POS terminals the SDK ignores `playStoreHosting`. It recognises PAX, Basewin, Telpo, Aisino and Verifone terminals. If the POS App is missing on a phone and `playStoreHosting` is `true`, the SDK shows the message "Install Razorpay Service App from the Play Store" (the SDK's own text, quoted as it is; see [Naming](naming.md)).
 
 ## Response
 
@@ -151,7 +151,7 @@ Errors you can meet here:
 |---|---|
 | `EZECLI_323007` | A mandatory field is missing or empty. |
 | `EZECLI_323000` | `EzeAPIActivity` is missing from your merged manifest. |
-| `EZECLI_323002` to `EZECLI_323005`, `EZECLI_323020`, `EZECLI_323021` | The Service App could not be installed, or the storage permission was refused. |
+| `EZECLI_323002` to `EZECLI_323005`, `EZECLI_323020`, `EZECLI_323021` | The POS App could not be installed, or the storage permission was refused. |
 | `EZECLI_323008` | The SDK failed to initialize the device. |
 | `EZETAP_0000073` | Invalid credentials: the key does not match the environment, or is wrong. |
 

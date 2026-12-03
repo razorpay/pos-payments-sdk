@@ -656,7 +656,7 @@ public class NativeSampleActivity extends Activity implements OnClickListener {
 
     /**
      * Check For Updates method is only relevant in the Android platform. It is invoked to check for
-     * any updates to the Android Service app.
+     * any updates to the Razorpay POS App.
      */
     private void doCheckUpdate() {
         EzeAPI.checkForUpdates(this, REQUEST_CODE_UPDATE);

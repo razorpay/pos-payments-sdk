@@ -20,7 +20,7 @@ All failures arrive as `resultCode == RESULT_CANCELED` with `status` set to `fai
 
 ## 1. Input validation failures
 
-The SDK checks your request and its own setup before it calls the Service App. Example response:
+The SDK checks your request and its own setup before it calls the POS App. Example response:
 
 ```json
 {

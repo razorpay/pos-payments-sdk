@@ -105,7 +105,7 @@ document.getElementById('btnInitialize').onclick = function () {
 };
 bindSimple('btnPrepDevice', "prepareDevice", []);
 bindSimple('btnLogout', "close", []);               // button label "Logout"
-bindSimple('btnUpdate', "checkForUpdates", []);     // check for a new Service App version
+bindSimple('btnUpdate', "checkForUpdates", []);     // check for a new POS App version
 
 document.getElementById('messageDesc').onclick = function () {
 	$("#formData").show();
