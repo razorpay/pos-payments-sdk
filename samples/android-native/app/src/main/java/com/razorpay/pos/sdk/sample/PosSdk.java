@@ -34,11 +34,11 @@ final class PosSdk {
     void initialize(String appMode, String demoAppKey, String prodAppKey,
                     String merchantName, String userName) throws JSONException {
         // The SDK requires prodAppKey in every mode but uses it only when appMode is "PROD".
-        // Until you hold a production key, repeat the demo key so the request is accepted.
+        // Until you hold a production key, repeat the EXT-DEV key so the request is accepted.
         String prodKey = prodAppKey.isEmpty() ? demoAppKey : prodAppKey;
 
         JSONObject request = new JSONObject()
-                .put("appMode", appMode)                // "PROD" for production, "DEMO" for testing
+                .put("appMode", appMode)                // "PROD" for production, "EXT-DEV" for testing
                 .put("demoAppKey", demoAppKey)
                 .put("prodAppKey", prodKey)
                 .put("merchantName", merchantName)

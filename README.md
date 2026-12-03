@@ -18,7 +18,7 @@ There is no iOS version: Razorpay POS devices run Android.
 
 ## Quick start (native Android)
 
-1. **Get credentials.** Ask Razorpay POS for a demo app key (testing) and, later, a production app key.
+1. **Get credentials.** Ask Razorpay POS for an EXT-DEV app key (testing) and, later, a production app key.
 2. **Add the SDK.** Download [`razorpay-pos-payments-sdk-4.01.aar`](releases/4.01/razorpay-pos-payments-sdk-4.01.aar) into your app's `libs/` folder and add:
 
    ```gradle
@@ -36,8 +36,8 @@ There is no iOS version: Razorpay POS devices run Android.
 
    ```java
    JSONObject request = new JSONObject()
-           .put("appMode", "DEMO")                      // "PROD" for real payments
-           .put("demoAppKey", "<YOUR_DEMO_APP_KEY>")
+           .put("appMode", "EXT-DEV")                   // "PROD" for real payments
+           .put("demoAppKey", "<YOUR_EXT_DEV_APP_KEY>")
            .put("prodAppKey", "<YOUR_PROD_APP_KEY>")    // the SDK requires this field in every mode
            .put("merchantName", "<MERCHANT_NAME>")
            .put("userName", "<USER_ID>")
@@ -80,7 +80,7 @@ A complete, runnable version of this is the [Android native sample](samples/andr
 
 * A Razorpay POS device, or an Android phone with the Razorpay POS App installed (the SDK does not install it)
 * Android 5.0 (API 21) or higher
-* A demo app key to test; a production app key to go live
+* An EXT-DEV app key to test; a production app key to go live
 * An internet connection on the device
 
 ## What is in this repository
@@ -94,20 +94,22 @@ A complete, runnable version of this is the [Android native sample](samples/andr
 
 ## Versions
 
-The current version is **4.01**; the file is in [`releases/`](releases/README.md). Upgrading from 3.x: replace the `.aar` and update the file name in your Gradle dependency. Code that calls `EzeAPI` keeps working, but the SDK no longer installs the POS App. See the [changelog](CHANGELOG.md).
+The current version is **4.01**; the file is in [`releases/`](releases/README.md). See the [changelog](CHANGELOG.md).
 
 ## Environments
 
 | `appMode` | Use it for | Key the SDK sends |
 |---|---|---|
-| `DEMO` | Testing and development | `demoAppKey` |
+| `EXT-DEV` | Testing and development | `demoAppKey` |
 | `PROD` | Real payments | `prodAppKey` |
 
-Test your integration in `DEMO` first. When Razorpay POS has verified it, switch `appMode` to `PROD` and use your production key. See [Initialize the SDK](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds#initialize-the-sdk) and [Go live](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds#go-live) in the integration guide.
+Test your integration in `EXT-DEV` first. When Razorpay POS has verified it, switch `appMode` to `PROD` and use your production key. See [Initialize the SDK](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds#initialize-the-sdk) and [Go live](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds#go-live) in the integration guide.
 
-## Why do some names still say "Eze" or "Ezetap"?
+## Error codes
 
-The SDK was originally built under the Ezetap name. From 4.01 the class you call is `com.eze.api.RazorpayAPI`. The former class, `com.eze.api.EzeAPI`, is still in the library as a deprecated alias that forwards every call, so existing code keeps working; use `RazorpayAPI` in new code. A few names keep their original form because changing them would break existing apps: the packages `com.eze.api` and `com.ezetap.sdk`, the SDK activity `EzeAPIActivity`, and the Razorpay POS App ids `com.ezetap.service.*`. Your code must use those names as they are. From 4.01 the error codes start with `RZP_` and `RZPCLI_`. Everything else - documentation, samples, file names - uses the Razorpay name.
+Error codes start with `RZP_` (Razorpay POS server and payment gateway) or `RZPCLI_` (the SDK). See [Error codes](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds#error-codes) in the integration guide.
+
+> **Note:** a few error codes may come with the prefix `EZETAP_` or `EZECLI_`. They have the same digits and meaning as the `RZP_` and `RZPCLI_` codes (`EZETAP_1000008` is the same error as `RZP_1000008`), so handle both forms.
 
 ## Support
 

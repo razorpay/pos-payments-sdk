@@ -15,7 +15,7 @@ This repository distributes the Razorpay POS SDK binary, the quick start and the
 
 Conventions:
 
-- Examples in the README and the sample use placeholders such as `<YOUR_DEMO_APP_KEY>`, never real keys. The [integration guide](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds) is maintained by Razorpay POS outside this repository.
+- Examples in the README and the sample use placeholders such as `<YOUR_EXT_DEV_APP_KEY>`, never real keys. The [integration guide](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds) is maintained by Razorpay POS outside this repository.
 - Samples never contain credentials. They read keys from a git-ignored `local.properties` or ask for them at run time.
 - Do not commit build output, `node_modules`, keystores or IDE files (see `.gitignore`).
 

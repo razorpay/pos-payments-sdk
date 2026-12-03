@@ -1,11 +1,11 @@
 # Copy this file to local.properties (it is git-ignored) and fill in your values.
 # Android Studio adds the sdk.dir line to local.properties by itself.
 
-# "DEMO" for testing, "PROD" for production
-pos.appMode=DEMO
+# "EXT-DEV" for testing, "PROD" for production
+pos.appMode=EXT-DEV
 
 # Keys issued to you by Razorpay POS. The SDK needs both fields in every mode; while you only
-# have a demo key, leave pos.prodAppKey empty and the sample repeats the demo key there.
+# have an EXT-DEV key (pos.demoAppKey), leave pos.prodAppKey empty and the sample repeats it there.
 pos.demoAppKey=
 pos.prodAppKey=
 
