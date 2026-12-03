@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Keys come from local.properties (git-ignored), never from source code.
+def localProps = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) {
+    localFile.withInputStream { localProps.load(it) }
+}
+def posProp = { String key, String fallback -> localProps.getProperty(key, fallback).trim() }
+
+android {
+    namespace 'com.razorpay.pos.sdk.sample'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId 'com.razorpay.pos.sdk.sample'
+        minSdk 23
+        targetSdk 33
+        versionCode 1
+        versionName '1.0'
+
+        buildConfigField 'String', 'APP_MODE', "\"${posProp('pos.appMode', 'DEMO')}\""
+        buildConfigField 'String', 'DEMO_APP_KEY', "\"${posProp('pos.demoAppKey', '')}\""
+        buildConfigField 'String', 'PROD_APP_KEY', "\"${posProp('pos.prodAppKey', '')}\""
+        buildConfigField 'String', 'MERCHANT_NAME', "\"${posProp('pos.merchantName', 'My Merchant')}\""
+        buildConfigField 'String', 'USER_NAME', "\"${posProp('pos.userName', '9999999999')}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // The Razorpay POS SDK (file name without ".aar"), found through flatDir in settings.gradle.
+    implementation(name: 'razorpay-pos-sdk-3.13', ext: 'aar')
+
+    // The SDK uses androidx.core (FileProvider, ActivityCompat). An AAR added through flatDir
+    // does not bring its own dependencies, so add it yourself.
+    implementation 'androidx.core:core:1.9.0'
+}

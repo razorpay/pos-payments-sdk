@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/razorpay/pos-payments-sdk/blob/master/SECURITY.md
+    about: Please do not open a public issue for a security problem. Follow the security policy.
