@@ -1,6 +1,6 @@
 # Getting started
 
-This page explains what the SDK is, how a payment flows through it, how to add it to an Android project and how to make your first call. It describes SDK version **3.13**, the latest release.
+This page explains what the SDK is, how a payment flows through it, how to add it to an Android project and how to make your first call. It describes SDK version **4.01**, the latest release.
 
 ## What the SDK is
 
@@ -24,8 +24,8 @@ Your app  -->  SDK (.aar)  -->  Razorpay POS App  -->  card reader + Razorpay se
    +---------- result in onActivityResult --+
 ```
 
-1. Your app includes the SDK and calls a method on the `EzeAPI` class, for example `EzeAPI.pay(...)`.
-2. The SDK checks that the **Razorpay POS App** is installed on the device and starts it. If it is not installed, the SDK starts its install flow. The related error codes are `EZECLI_323002` to `EZECLI_323005`, `EZECLI_323020` and `EZECLI_323021` (see [Error codes](errors.md)).
+1. Your app includes the SDK and calls a method on the `RazorpayAPI` class, for example `RazorpayAPI.pay(...)`.
+2. The SDK checks that the **Razorpay POS App** is installed on the device and starts it. The SDK does not install the POS App: if it is missing, the call fails with `EZECLI_323049`. On a phone with [`playStoreHosting`](initialize.md#playstorehosting) set, the SDK first offers to open the POS App on Google Play.
 3. The POS App talks to the card reader (for card payments) and to the Razorpay POS servers, guides the user through the payment and works out the final status.
 4. The SDK returns that status to your app, in `onActivityResult` of the Activity that made the call.
 
@@ -38,7 +38,8 @@ You need:
 1. An Android development environment.
 2. An Android device that can connect to the internet. For card payments, a Razorpay POS device (your demo device while you test).
 3. An **app key** for your merchant account: a demo key to test and, later, a production key. See "Get demo access" below.
-4. The SDK file, from [`releases/`](../releases/README.md): [`razorpay-pos-sdk-3.13.aar`](../releases/3.13/razorpay-pos-sdk-3.13.aar).
+4. The SDK file, from [`releases/`](../releases/README.md): [`razorpay-pos-payments-sdk-4.01.aar`](../releases/4.01/razorpay-pos-payments-sdk-4.01.aar).
+5. The Razorpay POS App installed on the device (on a phone, from Google Play). The SDK does not install it.
 
 ### Get demo access
 
@@ -60,8 +61,8 @@ You then receive:
 
 ## Install the SDK
 
-1. Copy `razorpay-pos-sdk-3.13.aar` into the `libs` folder of your app module (`app/libs/`).
-2. Tell Gradle to look in that folder, and add the library and its one dependency:
+1. Copy `razorpay-pos-payments-sdk-4.01.aar` into the `libs` folder of your app module (`app/libs/`).
+2. Tell Gradle to look in that folder, and add the library:
 
 ```gradle
 // app/build.gradle
@@ -72,49 +73,46 @@ repositories {
 }
 
 dependencies {
-    implementation(name: 'razorpay-pos-sdk-3.13', ext: 'aar')
-    implementation 'androidx.core:core:1.9.0'   // or newer
+    implementation(name: 'razorpay-pos-payments-sdk-4.01', ext: 'aar')
 }
 ```
 
 If your project declares repositories centrally with `repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)`, put the `flatDir` block in `settings.gradle` under `dependencyResolutionManagement { repositories { ... } }` and use the path `app/libs`.
 
-In the Gradle Kotlin DSL the dependency line is `implementation(mapOf("name" to "razorpay-pos-sdk-3.13", "ext" to "aar"))`.
+In the Gradle Kotlin DSL the dependency line is `implementation(mapOf("name" to "razorpay-pos-payments-sdk-4.01", "ext" to "aar"))`.
 
 Two points to know:
 
-- **An `.aar` added through `flatDir` does not bring its own dependencies.** SDK 3.13 uses `androidx.core` (`ActivityCompat`, `ContextCompat`, `FileProvider`), so add it yourself as shown. Your app must use AndroidX (`android.useAndroidX=true`).
-- **The Cordova classes are not needed for a native app.** `org.apache.cordova.*` is referenced only by `com.eze.api.EzeAPIPlugin`, the Cordova bridge class. Plain native apps never load it. See [Cordova](platforms/cordova.md) if you use Cordova.
+- **An `.aar` added through `flatDir` does not bring its own dependencies.** SDK 4.01 needs no other library, so the SDK line is all you add. (Earlier versions also needed `androidx.core`.)
+- **`com.eze.api.EzeAPIPlugin` is not used by native apps.** It is a bridge class that refers to classes outside the SDK, which your app does not need. Native apps never load it.
 
 ### What the AAR already adds to your manifest
 
-The manifest inside the AAR is merged into your app automatically. For SDK 3.x you do **not** have to add the file provider, create `provider_paths.xml`, declare the SDK activity, request the storage permissions or add the support library by hand. The old instructions for this are obsolete.
+The manifest inside the AAR is merged into your app automatically. You do **not** have to declare the SDK activity, add `<queries>` for the POS App or request permissions by hand. SDK 4.01 has no file provider and needs no storage permission. If your manifest still declares `com.ezetap.sdk.EzetapFileProvider` from older instructions, remove it: the class is no longer in the library.
 
-What the merged manifest of 3.13 contains:
+What the merged manifest of 4.01 contains:
 
 | Item | Value |
 |---|---|
 | Activity | `com.eze.api.EzeAPIActivity`, translucent full-screen theme, `configChanges="orientation\|keyboardHidden\|keyboard\|screenSize\|locale"` |
-| File provider | `com.ezetap.sdk.EzetapFileProvider`, authority `${applicationId}.EzetapFileProvider`, `exported="false"`, `grantUriPermissions="true"` |
-| Provider paths | `res/xml/provider_paths.xml` (shipped in the AAR): a `files-path` and an `external-path`, both named `razorpay-download`, `path="."` |
-| Package visibility | `<queries>` for `com.ezetap.service`, `com.ezetap.service.demo`, `com.ezetap.service.prod` and `com.ezetap.service.rzp` (the POS App packages; needed on Android 11 and higher) |
-| Permissions | `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `READ_EXTERNAL_STORAGE` (`maxSdkVersion` 32), `WRITE_EXTERNAL_STORAGE` (`maxSdkVersion` 32) |
-| Application attributes | `allowBackup="false"`, `requestLegacyExternalStorage="true"`, `supportsRtl="true"` |
-| SDK levels | `minSdkVersion` 15, `targetSdkVersion` 33 |
+| Package visibility | `<queries>` for `com.ezetap.service.demo`, `com.ezetap.service.prod` and `com.ezetap.service.rzp` (the POS App packages; needed on Android 11 and higher) |
+| Permissions | `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` |
+| Application attributes | `allowBackup="false"`, `supportsRtl="true"` |
+| SDK levels | `minSdkVersion` 15. The library is built for Android 14 (API 34) and does not require a minimum `compileSdk` in your app. |
 
 Things that can still need a change in your own manifest:
 
 - If your `<application>` sets `android:allowBackup="true"`, the manifest merger reports a conflict with the AAR's `false`. Set yours to `false`, or add `tools:replace="android:allowBackup"`.
 - If your `<application>` element uses a `tools:node` attribute, set it to `merge` so that the SDK entries are merged.
 
-The names `EzeAPI`, `EzeAPIActivity` and `EzetapFileProvider` are the real class names inside the library. See [Naming](naming.md).
+`EzeAPIActivity` is the real class name inside the library. See [Naming](naming.md).
 
 ## The calling convention
 
 Every SDK call has the same shape:
 
 ```java
-EzeAPI.<method>(activity, requestCode, requestObject);
+RazorpayAPI.<method>(activity, requestCode, requestObject);
 ```
 
 | Argument | Meaning |
@@ -186,7 +184,7 @@ public class CheckoutActivity extends Activity {
         request.put("currencyCode", "INR");
         request.put("captureSignature", "false");
         request.put("prepareDevice", "false");
-        EzeAPI.initialize(this, REQUEST_CODE_INITIALIZE, request);
+        RazorpayAPI.initialize(this, REQUEST_CODE_INITIALIZE, request);
     }
 
     private void takePayment() throws JSONException {
@@ -199,7 +197,7 @@ public class CheckoutActivity extends Activity {
         JSONObject request = new JSONObject();
         request.put("amount", 100.00);
         request.put("options", options);
-        EzeAPI.pay(this, REQUEST_CODE_PAY, request);
+        RazorpayAPI.pay(this, REQUEST_CODE_PAY, request);
     }
 
     @Override

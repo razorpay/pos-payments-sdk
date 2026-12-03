@@ -1,8 +1,8 @@
 # API reference
 
-All public methods of the `EzeAPI` class in SDK **3.13**, taken from the compiled library. There are 46. They are all `public static void` methods of `com.eze.api.EzeAPI`, and all take a `Context` (which must be an `Activity`) and an `int` request code first. The result of every call arrives in `onActivityResult`: see [Getting started](getting-started.md#the-calling-convention).
+All public methods of the `RazorpayAPI` class in SDK **4.01**, taken from the compiled library. There are 52. They are all `public static void` methods of `com.eze.api.RazorpayAPI`, and all take a `Context` (which must be an `Activity`) and an `int` request code first. The result of every call arrives in `onActivityResult`: see [Getting started](getting-started.md#the-calling-convention).
 
-The signatures are exactly as the compiled library declares them. They show the types only: the library does not carry parameter names. The third argument is the request: a `JSONObject` for most calls, a `String` (a transaction id) for `voidTransaction`, `printReceipt` and `installApk`, and absent for calls that need no input.
+The signatures are exactly as the compiled library declares them. They show the types only: the library does not carry parameter names. The third argument is the request: a `JSONObject` for most calls, a `String` (a transaction id) for `voidTransaction` and `printReceipt`, and absent for calls that need no input.
 
 A method with "-" in the Guide column exists in the library, but this documentation has no page for it. Its one-line purpose below is taken from its name, the changelog or its error messages. Do not rely on such a method without checking with Razorpay POS support: its request fields are not documented here.
 
@@ -27,9 +27,9 @@ A method with "-" in the Guide column exists in the library, but this documentat
 | `checkForIncompleteTransaction` | `public static void checkForIncompleteTransaction(android.content.Context, int, org.json.JSONObject)` | Check for a payment that was started but not completed. | [Check for an incomplete payment](operations/check-incomplete-payment.md) |
 | `voidTransaction` | `public static void voidTransaction(android.content.Context, int, java.lang.String)` | Cancel a payment before settlement. | [Void a payment](operations/void-payment.md) |
 | `attachSignature` | `public static void attachSignature(android.content.Context, int, org.json.JSONObject)` | Attach a captured signature to a payment. | - |
-| `checkForUpdates` | `public static void checkForUpdates(android.content.Context, int)` | Check for updates. | - |
 | `upiTransaction` | `public static void upiTransaction(android.content.Context, int, org.json.JSONObject)` | Take a UPI payment. | [UPI payment](payments/upi.md) |
 | `pay` | `public static void pay(android.content.Context, int, org.json.JSONObject)` | Universal pay: take a payment in any enabled mode. | [Pay](payments/pay.md) |
+| `showAllEmiByRazorPay` | `public static void showAllEmiByRazorPay(android.content.Context, int, org.json.JSONObject)` | Show the EMI options offered by Razorpay. | - |
 | `qrCodeTransaction` | `public static void qrCodeTransaction(android.content.Context, int, org.json.JSONObject)` | Take a QR code payment. | [QR code payment](payments/qr-code.md) |
 | `brandEMITransaction` | `public static void brandEMITransaction(android.content.Context, int, org.json.JSONObject)` | Take a brand EMI payment. | - |
 | `normalEMITransaction` | `public static void normalEMITransaction(android.content.Context, int, org.json.JSONObject)` | Take a normal EMI payment. | - |
@@ -48,16 +48,23 @@ A method with "-" in the Guide column exists in the library, but this documentat
 | `updateSetting` | `public static void updateSetting(android.content.Context, int, org.json.JSONObject)` | Update a user setting. | - |
 | `getLoginResponse` | `public static void getLoginResponse(android.content.Context, int)` | Get the login response of the current session. | - |
 | `getDeviceInfo` | `public static void getDeviceInfo(android.content.Context, int, org.json.JSONObject)` | Get information about the device. | - |
+| `getSoundBoxDeviceInfo` | `public static void getSoundBoxDeviceInfo(android.content.Context, int, org.json.JSONObject)` | Get information about a soundbox device. | - |
 | `refundTransaction` | `public static void refundTransaction(android.content.Context, int, org.json.JSONObject)` | Refund a payment. | - |
 | `subscribeToTopics` | `public static void subscribeToTopics(android.content.Context, int, org.json.JSONObject)` | Subscribe to notification topics. | - |
 | `unSubscribeToTopics` | `public static void unSubscribeToTopics(android.content.Context, int, org.json.JSONObject)` | Unsubscribe from notification topics. | - |
 | `acknowledgeToNotification` | `public static void acknowledgeToNotification(android.content.Context, int, org.json.JSONObject)` | Acknowledge a notification. | - |
-| `installApk` | `public static void installApk(android.content.Context, int, java.lang.String)` | Install an APK file. | - |
 | `dqrDeviceLinkage` | `public static void dqrDeviceLinkage(android.content.Context, int, org.json.JSONObject)` | Link a device serial number to a DQR device. | - |
+| `printPendingSQRChargeSlips` | `public static void printPendingSQRChargeSlips(android.content.Context, int)` | Print pending charge slips of static QR payments. | - |
+| `dqrTransaction` | `public static void dqrTransaction(android.content.Context, int, org.json.JSONObject)` | Take a payment on a DQR device. | - |
+| `updateSession` | `public static void updateSession(android.content.Context, int, org.json.JSONObject)` | Update the session of the POS App (session cookie and last update time). | - |
+| `initializeSDK` | `public static void initializeSDK(android.content.Context, int, org.json.JSONObject)` | Start the POS App's service. | - |
+| `invokeBatteryOptimizations` | `public static void invokeBatteryOptimizations(android.content.Context, int, org.json.JSONObject)` | Check or change the battery optimisation settings for the POS App. | - |
+| `checkPrinterStatus` | `public static void checkPrinterStatus(android.content.Context, int)` | Check the status of the device's printer. | - |
 
 ## Notes
 
-- `checkForIncompleteTransaction` has two forms: with and without a `JSONObject`. SDK 3.13 ignores the object.
-- `getTransaction` takes a `JSONObject` in SDK 3.13. There is no `String` form.
+- `checkForIncompleteTransaction` has two forms: with and without a `JSONObject`. SDK 4.01 ignores the object.
+- `getTransaction` takes a `JSONObject` in SDK 4.01. There is no `String` form.
 - The class also has a public no-argument constructor. Do not use it: all methods are static.
-- Several methods have a different name in the Cordova bridge: see [Cordova](platforms/cordova.md).
+- `com.eze.api.EzeAPI` has the same 52 methods with the same signatures. It is deprecated and forwards every call to `RazorpayAPI`, so code written for earlier versions keeps working. Use `RazorpayAPI` in new code: see [Naming](naming.md).
+- `checkForUpdates` and `installApk` were removed in 4.01: the SDK no longer downloads or installs the POS App. See the [changelog](../CHANGELOG.md).

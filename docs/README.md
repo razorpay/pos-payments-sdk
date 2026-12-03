@@ -1,14 +1,13 @@
 # Razorpay POS SDK documentation
 
-Documentation for the **Razorpay POS SDK** for Android, version **3.13** (latest).
+Documentation for the **Razorpay POS SDK** for Android, version **4.01** (latest).
 
 In short:
 
 - The SDK is an Android library (`.aar`) that lets your app take payments on a Razorpay POS device.
-- Your app calls `EzeAPI` methods with a JSON request and gets a JSON response in `onActivityResult`.
+- Your app calls `RazorpayAPI` methods with a JSON request and gets a JSON response in `onActivityResult`.
 - The SDK passes each call to the **Razorpay POS App** on the device, which handles the card reader, the customer and the Razorpay POS servers.
 - It supports card, UPI, QR code, wallet, cash, cheque and remote payments. One `pay` call can offer all the modes enabled for you.
-- The same SDK works from Cordova, React Native and Flutter apps (Android only).
 
 ## Recommended reading order
 
@@ -71,16 +70,8 @@ In short:
 | Page | What it covers |
 |---|---|
 | [Error codes](errors.md) | Every error code, with its message |
-| [API reference](api-reference.md) | All 46 public `EzeAPI` methods in SDK 3.13 |
+| [API reference](api-reference.md) | All 52 public `RazorpayAPI` methods in SDK 4.01 |
 | [Naming](naming.md) | Which SDK names keep their original form, and why |
-
-### Other platforms
-
-| Page | Platform |
-|---|---|
-| [Cordova](platforms/cordova.md) | Apache Cordova (Android) |
-| [React Native](platforms/react-native.md) | React Native (Android) |
-| [Flutter](platforms/flutter.md) | Flutter (Android) |
 
 ## Conventions
 
@@ -93,4 +84,4 @@ In short:
 
 Email **pos-integrations@razorpay.com**.
 
-The repository [README](../README.md) has the quick start, and [`releases/`](../releases/README.md) has the SDK files for each version.
+The repository [README](../README.md) has the quick start, and [`releases/`](../releases/README.md) has the SDK file.

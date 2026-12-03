@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Only your own activity is declared here. The SDK's AAR brings the rest through manifest merging:
-  its EzeAPIActivity, its file provider, the permissions it needs and the <queries> for the
-  Razorpay POS App.
+  its EzeAPIActivity, the permissions it needs and the <queries> for the Razorpay POS App.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 

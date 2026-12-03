@@ -14,5 +14,5 @@ Security fixes are made to the latest SDK version only. Please upgrade to the ve
 
 ## Keeping your keys safe
 
-* Never commit your app keys. The samples read them from a git-ignored `local.properties` or ask for them at run time.
+* Never commit your app keys. The sample reads them from a git-ignored `local.properties`.
 * Treat your production app key like a password; ask Razorpay POS to rotate it if it may have leaked.

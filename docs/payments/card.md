@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.cardTransaction()` takes a card payment on the Razorpay POS device. It supports three kinds of card transaction, chosen with the `mode` field: a normal sale, a sale with cashback, and cash at the POS.
+`RazorpayAPI.cardTransaction()` takes a card payment on the Razorpay POS device. It supports three kinds of card transaction, chosen with the `mode` field: a normal sale, a sale with cashback, and cash at the POS.
 
 ## When to use
 
@@ -13,7 +13,7 @@ Call [`initialize`](../initialize.md) first.
 ## Request
 
 ```java
-EzeAPI.cardTransaction(Context context, int requestCode, JSONObject request);
+RazorpayAPI.cardTransaction(Context context, int requestCode, JSONObject request);
 ```
 
 | Field | Type | Required | Description |
@@ -92,7 +92,7 @@ private void doSaleTxn() throws JSONException {
     jsonRequest.put("mode", "SALE");                  // SALE | CASHBACK | CASH@POS
     jsonRequest.put("options", jsonOptionalParams);
 
-    EzeAPI.cardTransaction(this, REQUEST_CODE_CARD, jsonRequest);
+    RazorpayAPI.cardTransaction(this, REQUEST_CODE_CARD, jsonRequest);
 }
 ```
 

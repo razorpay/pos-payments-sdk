@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.voidTransaction()` cancels a payment before it is settled.
+`RazorpayAPI.voidTransaction()` cancels a payment before it is settled.
 
 ## When to use
 
@@ -11,7 +11,7 @@ When the customer returns the items or the service and you want to refund the mo
 ## Request
 
 ```java
-EzeAPI.voidTransaction(Context context, int requestCode, String transactionId);
+RazorpayAPI.voidTransaction(Context context, int requestCode, String transactionId);
 ```
 
 | Argument | Type | Required | Description |
@@ -24,7 +24,7 @@ The call takes the transaction id directly, not a JSON object.
 private static final int REQUEST_CODE_VOID = 10008;
 
 private void voidPayment(String txnId) {
-    EzeAPI.voidTransaction(this, REQUEST_CODE_VOID, txnId);   // for example "170828120727265E020038133"
+    RazorpayAPI.voidTransaction(this, REQUEST_CODE_VOID, txnId);   // for example "170828120727265E020038133"
 }
 ```
 
@@ -39,7 +39,7 @@ Success:
 }
 ```
 
-SDK 3.13 returns the text `Transaction voided.` with a full stop. Do not match on the text.
+SDK 4.01 returns the text `Transaction voided.` with a full stop. Do not match on the text.
 
 Failure:
 
@@ -81,6 +81,6 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 ## Notes
 
-- Void only works until the payment is settled. A refund is a different operation: `EzeAPI.refundTransaction` exists in SDK 3.13. See the [API reference](../api-reference.md) and ask Razorpay POS support.
+- Void only works until the payment is settled. A refund is a different operation: `RazorpayAPI.refundTransaction` exists in SDK 4.01. See the [API reference](../api-reference.md) and ask Razorpay POS support.
 - The `voidable` field in the transaction (`result.txn.voidable`) tells you whether a payment can be voided.
 - A voided payment does not need a receipt: see [Post-payment actions](../guides/post-payment.md) for the other follow-up calls.

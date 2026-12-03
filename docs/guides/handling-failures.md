@@ -38,21 +38,18 @@ The input-validation failures are:
 
 | Error code | Error message |
 |---|---|
-| `EZECLI_323001` | Something went wrong while calling Marshmallow permission API. Please make sure you add Google support library to your project. |
-| `EZECLI_323002` | Failed to install the service app, Please try again later |
 | `EZECLI_323003` | Service app installation was cancelled |
-| `EZECLI_323004` | Service app installation failed |
-| `EZECLI_323005` | Service app installation was aborted |
 | `EZECLI_323006` | Device not initialized, call INITIALIZE API |
 | `EZECLI_323007` | Mandatory parameters are missing |
 | `EZECLI_323016` | Please fill the amount |
-| `EZECLI_323020` | User denied permission to access storage. Service App could not be downloaded |
-| `EZECLI_323021` | Storage permission denied by user. Goto Settings -> Apps -> Select your application -> Permissions -> Enable Storage. |
 | `EZECLI_323026` | Please fill the mobile number |
 | `EZECLI_323027` | Please fill the transaction id |
 | `ERROR_323024` | Email is invalid |
+| `EZECLI_323049` | Razorpay POS App is not installed on this device |
 
-> **Note.** SDK 3.13 uses the codes shown above (the same codes as in SDK 2.25 and later). `EZECLI_323041` means "Not able to find the valid action to continue." Branch on the codes in this table.
+`EZECLI_323049` and `EZECLI_323003` mean that the Razorpay POS App is not installed on the device. See [When the POS App is missing](../initialize.md#when-the-pos-app-is-missing).
+
+> **Note.** These are the codes of SDK 4.01. `EZECLI_323041` means "Not able to find the valid action to continue." Branch on the codes in this table.
 
 ## 2. Server failures
 
@@ -78,7 +75,7 @@ An anomaly is a failure after which you cannot tell whether the payment happened
 |---|---|
 | `EZECLI_323009` | Error occurred during TAKE PAYMENT |
 
-SDK 3.13 adds `EZECLI_323037` ("Error occurred during payment. Call get transaction detail"), which has the same meaning.
+The SDK also returns `EZECLI_323037` ("Error occurred during payment. Call get transaction detail"), which has the same meaning.
 
 For an anomaly, **do not simply charge again**. Follow these steps:
 

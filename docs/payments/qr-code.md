@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.qrCodeTransaction()` takes a payment by QR code.
+`RazorpayAPI.qrCodeTransaction()` takes a payment by QR code.
 
 ## When to use
 
@@ -13,7 +13,7 @@ Call [`initialize`](../initialize.md) first.
 ## Request
 
 ```java
-EzeAPI.qrCodeTransaction(Context context, int requestCode, JSONObject request);
+RazorpayAPI.qrCodeTransaction(Context context, int requestCode, JSONObject request);
 ```
 
 | Field | Type | Required | Description |
@@ -80,7 +80,7 @@ private void doQrCodePayTxn() throws JSONException {
     jsonRequest.put("amount", 123);
     jsonRequest.put("options", jsonOptionalParams);
 
-    EzeAPI.qrCodeTransaction(this, REQUEST_CODE_QR_CODE, jsonRequest);
+    RazorpayAPI.qrCodeTransaction(this, REQUEST_CODE_QR_CODE, jsonRequest);
 }
 ```
 
@@ -159,5 +159,5 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 ## Notes
 
-- For QR code payments SDK 3.13 returns success only when the response carries a transaction id and the status `AUTHORIZED`. If not, you get `EZECLI_323037` ("Error occurred during payment. Call get transaction detail"). The payment may have been started: do not start a second one. Fetch the first one with [Fetch payment details](../operations/payment-details.md) using your `reference1`.
+- For QR code payments SDK 4.01 returns success only when the response carries a transaction id and the status `AUTHORIZED`. If not, you get `EZECLI_323037` ("Error occurred during payment. Call get transaction detail"). The payment may have been started: do not start a second one. Fetch the first one with [Fetch payment details](../operations/payment-details.md) using your `reference1`.
 - If the response never arrives, use [Check for an incomplete payment](../operations/check-incomplete-payment.md).

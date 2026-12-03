@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.searchTransaction()` returns a list of payments that match a search: by user and date. Use it to build a view of the payments for a given day in your app.
+`RazorpayAPI.searchTransaction()` returns a list of payments that match a search: by user and date. Use it to build a view of the payments for a given day in your app.
 
 ## When to use
 
@@ -11,7 +11,7 @@ When your app shows a list of payments, for example today's payments of one agen
 ## Request
 
 ```java
-EzeAPI.searchTransaction(Context context, int requestCode, JSONObject request);
+RazorpayAPI.searchTransaction(Context context, int requestCode, JSONObject request);
 ```
 
 | Field | Type | Required | Description |
@@ -20,7 +20,7 @@ EzeAPI.searchTransaction(Context context, int requestCode, JSONObject request);
 | `startDate` | string | Yes | First day of the search, in the format `YYYY-MM-DD`. |
 | `endDate` | string | Yes | Last day of the search, in the format `YYYY-MM-DD`. |
 
-Send all three fields. SDK 3.13 also reads a `saveLocally` flag.
+Send all three fields. SDK 4.01 also reads a `saveLocally` flag.
 
 Example:
 
@@ -40,7 +40,7 @@ private void fetchHistory() throws JSONException {
     jsonRequest.put("agentName", "Agent Name");
     jsonRequest.put("startDate", "2018-05-03");
     jsonRequest.put("endDate", "2018-05-03");
-    EzeAPI.searchTransaction(this, REQUEST_CODE_SEARCH, jsonRequest);
+    RazorpayAPI.searchTransaction(this, REQUEST_CODE_SEARCH, jsonRequest);
 }
 ```
 
@@ -116,5 +116,5 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 ## Notes
 
-- To show the history in the POS App's own screen instead, SDK 3.13 has `EzeAPI.displayTransactionHistory`: see the [API reference](../api-reference.md).
+- To show the history in the POS App's own screen instead, SDK 4.01 has `RazorpayAPI.displayTransactionHistory`: see the [API reference](../api-reference.md).
 - To fetch one payment by your reference, use [Fetch payment details](payment-details.md).

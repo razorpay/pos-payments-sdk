@@ -274,16 +274,16 @@ Error codes that a payment gateway may return while it processes a payment reque
 
 ## SDK errors
 
-Error codes returned by the SDK itself. The table is the list in SDK 3.13.
+Error codes returned by the SDK itself. The table is the list in SDK 4.01.
 
 | Code | Message | Raised when |
 |---|---|---|
 | `EZECLI_323000` | Looks like you have not defined EzeAPIActivity in your Manifest file. | `EzeAPIActivity` is missing from the merged manifest. |
-| `EZECLI_323001` | Something went wrong while calling Marshmallow permission API. Please make sure you add Google support library to your project. |  |
-| `EZECLI_323002` | Failed to install the service app, Please try again later. |  |
-| `EZECLI_323003` | Service app installation was cancelled |  |
-| `EZECLI_323004` | Service app installation failed |  |
-| `EZECLI_323005` | Service app installation was aborted |  |
+| `EZECLI_323001` | Something went wrong while calling Marshmallow permission API. Please make sure you add Google support library to your project. | Not returned since 4.01: the SDK no longer installs the POS App. Kept for source compatibility. |
+| `EZECLI_323002` | Failed to install the service app, Please try again later. | Not returned since 4.01: the SDK no longer installs the POS App. Kept for source compatibility. |
+| `EZECLI_323003` | Service app installation was cancelled | The POS App is not installed and the user tapped **Cancel** in the SDK's dialog that offers to open Google Play. See [`playStoreHosting`](initialize.md#playstorehosting). |
+| `EZECLI_323004` | Service app installation failed | Not returned since 4.01: the SDK no longer installs the POS App. Kept for source compatibility. |
+| `EZECLI_323005` | Service app installation was aborted | Not returned since 4.01: the SDK no longer installs the POS App. Kept for source compatibility. |
 | `EZECLI_323006` | Device not initialized, call INITIALIZE API. | Another API was called before `initialize`. |
 | `EZECLI_323007` | Mandatory parameters are missing | A mandatory request field is missing or empty. |
 | `EZECLI_323008` | Error occurred during Initialize device |  |
@@ -293,13 +293,13 @@ Error codes returned by the SDK itself. The table is the list in SDK 3.13.
 | `EZECLI_323012` | Error occurred in ATTACH SIGNATURE |  |
 | `EZECLI_323013` | Error occurred in VOID TRANSACTION |  |
 | `EZECLI_323014` | Error occurred in LOGOUT |  |
-| `EZECLI_323015` | Error occurred during update |  |
+| `EZECLI_323015` | Error occurred during update | Not returned since 4.01: the update check was removed. Kept for source compatibility. |
 | `EZECLI_323016` | Please fill the amount |  |
 | `EZECLI_323017` | Error occurred while checking for incomplete transactions |  |
 | `EZECLI_323018` | Error occurred in PRINT RECEIPT |  |
 | `EZECLI_323019` | Error occurred in PRINT BITMAP |  |
-| `EZECLI_323020` | User denied permission to access storage. Service App could not be downloaded |  |
-| `EZECLI_323021` | Storage permission denied by user. Goto Settings -> Apps -> Select your application -> Permissions -> Enable Storage |  |
+| `EZECLI_323020` | User denied permission to access storage. Service App could not be downloaded | Not returned since 4.01: the SDK no longer installs the POS App. Kept for source compatibility. |
+| `EZECLI_323021` | Storage permission denied by user. Goto Settings -> Apps -> Select your application -> Permissions -> Enable Storage | Not returned since 4.01: the SDK no longer installs the POS App. Kept for source compatibility. |
 | `EZECLI_323022` | Error occurred in Reset Password |  |
 | `EZECLI_323023` | Prepare Device is not supported in initialize device for custom login |  |
 | `ERROR_323024` | Email is invalid |  |
@@ -307,9 +307,10 @@ Error codes returned by the SDK itself. The table is the list in SDK 3.13.
 | `EZECLI_323026` | Please fill the mobile number |  |
 | `EZECLI_323027` | Please fill the transaction id |  |
 | `EZECLI_323028` | Error occurred in STOP PAYMENT |  |
-| `EZECLI_323029` | Failed to install the app since permission denied by the user. |  |
+| `EZECLI_323029` | Failed to install the app since permission denied by the user. | Not returned since 4.01: the SDK no longer installs the POS App. Kept for source compatibility. |
 | `EZECLI_323030` | Error occurred in updating user setting. |  |
 | `EZECLI_323031` | Error occurred in get device info. |  |
+| `EZECLI_323031` | Error occurred in get soundbox device info. |  |
 | `EZECLI_323032` | API is missing, upgrade SDK or contact Razorpay support |  |
 | `EZECLI_323033` | Error occurred in subscribe to topic. |  |
 | `EZECLI_323033` | Error occurred in scanning barcode |  |
@@ -323,9 +324,17 @@ Error codes returned by the SDK itself. The table is the list in SDK 3.13.
 | `EZECLI_323041` | Not able to find the valid action to continue. |  |
 | `EZECLI_323042` | Error occurred while mapping DQR device serial |  |
 | `EZECLI_323043` | Something went wrong |  |
+| `EZECLI_323043` | Error occurred while printing Chargeslips |  |
+| `EZECLI_323043` | Error occurred while updating session |  |
+| `EZECLI_323044` | Cookie is Empty | `updateSession` was called without a session cookie. |
+| `EZECLI_323045` | Last Session updated time is Empty | `updateSession` was called without the last session update time. |
+| `EZECLI_323046` | Result data is Empty |  |
+| `EZECLI_323047` | Error occurred while initiating service |  |
+| `EZECLI_323048` | Error occurred while battery optimization |  |
+| `EZECLI_323049` | Razorpay POS App is not installed on this device | The POS App is not installed on the device. Install it, then call again. See [`playStoreHosting`](initialize.md#playstorehosting). |
 
 Notes on this table:
 
-- `EZECLI_323033` is used for two different errors, "Error occurred in subscribe to topic." and "Error occurred in scanning barcode". Both are in SDK 3.13.
+- `EZECLI_323033` is used for two different errors, "Error occurred in subscribe to topic." and "Error occurred in scanning barcode". Both are in SDK 4.01. `EZECLI_323031` and `EZECLI_323043` are also used for more than one error.
 - `ERROR_323024` ("Email is invalid") has a different prefix from the other SDK codes.
 - Most of these codes can only happen because of a setup or input problem. See [Handling failures](guides/handling-failures.md#1-input-validation-failures).

@@ -23,7 +23,7 @@ For scenario 2, Razorpay POS configures the back end so that the right transacti
 Create two buttons in your app, one for **debit card** and one for **credit card**, and send the choice in `options.paymentBy`. All calculations, and the amount shown to the customer, are done by Razorpay POS according to your agreement.
 
 ```java
-EzeAPI.cardTransaction(Context context, int requestCode, JSONObject request);
+RazorpayAPI.cardTransaction(Context context, int requestCode, JSONObject request);
 ```
 
 | Field | Type | Required | Description |
@@ -104,7 +104,7 @@ private void doSaleWithServiceFee() throws JSONException {
     jsonRequest.put("mode", "SALE");
     jsonRequest.put("options", jsonOptionalParams);
 
-    EzeAPI.cardTransaction(this, REQUEST_CODE_SALE_TXN, jsonRequest);
+    RazorpayAPI.cardTransaction(this, REQUEST_CODE_SALE_TXN, jsonRequest);
 }
 ```
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.pay()` is the universal pay call. One call can take a payment in any of the payment modes that are enabled for your merchant account (card, UPI, QR code, remote pay and so on). You do not need to call a separate method for each mode.
+`RazorpayAPI.pay()` is the universal pay call. One call can take a payment in any of the payment modes that are enabled for your merchant account (card, UPI, QR code, remote pay and so on). You do not need to call a separate method for each mode.
 
 ## When to use
 
@@ -13,7 +13,7 @@ Call [`initialize`](../initialize.md) first.
 ## Request
 
 ```java
-EzeAPI.pay(Context context, int requestCode, JSONObject request);
+RazorpayAPI.pay(Context context, int requestCode, JSONObject request);
 ```
 
 | Field | Type | Required | Description |
@@ -86,7 +86,7 @@ private void doPay() throws JSONException {
     jsonRequest.put("amount", 390.00);
     jsonRequest.put("options", jsonOptionalParams);
 
-    EzeAPI.pay(this, REQUEST_CODE_PAY, jsonRequest);
+    RazorpayAPI.pay(this, REQUEST_CODE_PAY, jsonRequest);
 }
 ```
 
@@ -255,6 +255,6 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 - **`reference1` is the primary reference.** Use a value that is unique for each payment, for example your order number. You can look the payment up later with it: see [Fetch payment details](../operations/payment-details.md). Each reference is limited to 56 characters.
 - Up to seven references can be sent (`reference1` to `reference7`). `additionalReferences` carries extra context such as the items of the order or the store location.
 - The customer fields are recorded with the payment and are used to send e-receipts. The key for the mobile number is `mobileNo`.
-- To preselect a payment mode instead of letting the customer choose, pass `options.paymentMode` with one of `Card`, `Cash`, `Cheque`, `UPI`, `UPI_VOUCHER`, `RemotePay`, `BHARATQR`, `Brand_Offers`, `Brand_EMI`, `Normal_EMI` or `Wallet`. SDK 3.13 reads that key, but it is not listed in the request fields above: test it on the demo environment first.
+- To preselect a payment mode instead of letting the customer choose, pass `options.paymentMode` with one of `Card`, `Cash`, `Cheque`, `UPI`, `UPI_VOUCHER`, `RemotePay`, `BHARATQR`, `Brand_Offers`, `Brand_EMI`, `Normal_EMI` or `Wallet`. SDK 4.01 reads that key, but it is not listed in the request fields above: test it on the demo environment first.
 - Keep the `txnId` from the response. You need it to [void](../operations/void-payment.md) the payment and to [send](../operations/send-receipt.md) or [print](../operations/print-receipt.md) a receipt.
 - If the call fails or your app is killed while a payment is running, see [Handling failures](../guides/handling-failures.md) and [Check for an incomplete payment](../operations/check-incomplete-payment.md).

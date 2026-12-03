@@ -13,7 +13,7 @@ When some or all of the items you sell are meal items and you want Razorpay POS 
 Add the field `itemType` to the card payment request, inside `options.appData`. Its value is `MEAL` or `NON_MEAL`.
 
 ```java
-EzeAPI.cardTransaction(Context context, int requestCode, JSONObject request);
+RazorpayAPI.cardTransaction(Context context, int requestCode, JSONObject request);
 ```
 
 | Field | Type | Required | Description |
@@ -90,7 +90,7 @@ private void doMealCardSale() throws JSONException {
     // Final request
     jsonRequest.put("options", jsonOptionalParams);
 
-    EzeAPI.cardTransaction(this, REQUEST_CODE_SALE_TXN, jsonRequest);
+    RazorpayAPI.cardTransaction(this, REQUEST_CODE_SALE_TXN, jsonRequest);
 }
 ```
 

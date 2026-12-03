@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.chequeTransaction()` captures the cheque details of a payment made by cheque and records the payment.
+`RazorpayAPI.chequeTransaction()` captures the cheque details of a payment made by cheque and records the payment.
 
 ## When to use
 
@@ -13,7 +13,7 @@ Call [`initialize`](../initialize.md) first.
 ## Request
 
 ```java
-EzeAPI.chequeTransaction(Context context, int requestCode, JSONObject request);
+RazorpayAPI.chequeTransaction(Context context, int requestCode, JSONObject request);
 ```
 
 | Field | Type | Required | Description |
@@ -30,7 +30,7 @@ EzeAPI.chequeTransaction(Context context, int requestCode, JSONObject request);
 
 The `cheque` object sits at the top level of the request, next to `amount` and `options`. The server requires the bank code, cheque number and cheque date: without them the call fails with `EZETAP_0000170`. A wrong date format fails with `EZETAP_0000171`.
 
-> **Note.** Put the `cheque` object at the top level of the request, as shown here, not inside `options`. SDK 3.13 does not read a top-level `userName` for cheque payments, so the examples leave it out.
+> **Note.** Put the `cheque` object at the top level of the request, as shown here, not inside `options`. SDK 4.01 does not read a top-level `userName` for cheque payments, so the examples leave it out.
 
 Minimal example:
 
@@ -104,7 +104,7 @@ private void doChequeTxn() throws JSONException {
     jsonRequest.put("options", jsonOptionalParams);
     jsonRequest.put("cheque", jsonCheque);
 
-    EzeAPI.chequeTransaction(this, REQUEST_CODE_CHEQUE, jsonRequest);
+    RazorpayAPI.chequeTransaction(this, REQUEST_CODE_CHEQUE, jsonRequest);
 }
 ```
 
