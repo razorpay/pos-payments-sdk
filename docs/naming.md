@@ -54,6 +54,6 @@ The SDK chooses between them as described in [Initialize](initialize.md#demo-and
 - In the error codes.
 - On the device: the POS App packages `com.ezetap.service.*`.
 - In the text of some server error messages, which can still mention the former product name.
-- In the text of some SDK error messages, which call the Razorpay POS App the "service app" (for example `EZECLI_323002` to `EZECLI_323005`). The messages are part of the SDK library, so this documentation quotes them as they are.
+- In the text of some SDK messages, which call the Razorpay POS App the "service app" (for example the error messages of `EZECLI_323002` to `EZECLI_323005`, and the prompt "Install Razorpay Service App from the Play Store"). The messages are part of the SDK library, so this documentation quotes them as they are.
 
 None of this affects how the SDK works.

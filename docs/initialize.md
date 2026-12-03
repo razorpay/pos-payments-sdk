@@ -117,7 +117,7 @@ What this means for you:
 
 Set `playStoreHosting` to `true` only on an Android phone on which the POS App is installed from Google Play. In that case the SDK calls the Google Play build of the POS App, `com.ezetap.service.rzp`, and `appMode` plays no part in choosing the package. The SDK still passes `appMode` and the key on.
 
-On Razorpay POS terminals the SDK ignores `playStoreHosting`. It recognises PAX, Basewin, Telpo, Aisino and Verifone terminals. If the POS App is missing on a phone and `playStoreHosting` is `true`, the SDK shows the message "Install Razorpay POS App from the Play Store".
+On Razorpay POS terminals the SDK ignores `playStoreHosting`. It recognises PAX, Basewin, Telpo, Aisino and Verifone terminals. If the POS App is missing on a phone and `playStoreHosting` is `true`, the SDK shows the message "Install Razorpay Service App from the Play Store" (the SDK's own text, quoted as it is; see [Naming](naming.md)).
 
 ## Response
 
