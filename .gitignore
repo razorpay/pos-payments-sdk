@@ -1,0 +1,28 @@
+# OS / IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# Build output
+build/
+.gradle/
+**/captures/
+*.apk
+*.aab
+
+# Dependencies
+node_modules/
+.dart_tool/
+Pods/
+
+# Secrets and machine-specific files - never commit
+local.properties
+*.keystore
+*.jks
+*.p12
+*.pem
+.env

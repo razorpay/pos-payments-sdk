@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Razorpay POS SDK Sample</string>
+    <string name="initialize">1. Initialize</string>
+    <string name="amount_hint">Amount (INR)</string>
+    <string name="pay">2. Pay</string>
+    <string name="details">3. Get payment details</string>
+    <string name="void_payment">4. Void payment</string>
+    <string name="print_receipt">5. Print receipt</string>
+    <string name="close">6. Close</string>
+</resources>

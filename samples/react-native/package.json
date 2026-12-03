@@ -1,0 +1,19 @@
+{
+  "name": "razorpay-pos-sdk-react-native-sample",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "android": "react-native run-android",
+    "start": "react-native start"
+  },
+  "dependencies": {
+    "react": "16.13.1",
+    "react-native": "0.63.4",
+    "react-native-razorpay-pos-sdk": "file:../../packages/react-native-razorpay-pos-sdk"
+  },
+  "devDependencies": {
+    "@babel/core": "7.13.8",
+    "@babel/runtime": "7.13.8",
+    "metro-react-native-babel-preset": "0.59.0"
+  }
+}

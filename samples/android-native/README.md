@@ -1,0 +1,37 @@
+# Android native sample
+
+The smallest working integration of the Razorpay POS SDK. Start here.
+
+It shows the whole flow in three short classes:
+
+| File | What it does |
+|---|---|
+| [`PosSdk.java`](app/src/main/java/com/razorpay/pos/sdk/sample/PosSdk.java) | Builds each JSON request and calls the SDK (`initialize`, `pay`, `getTransaction`, `voidTransaction`, `printReceipt`, `close`) |
+| [`SdkResult.java`](app/src/main/java/com/razorpay/pos/sdk/sample/SdkResult.java) | Reads the `response` the SDK returns and checks that a payment is `AUTHORIZED` |
+| [`MainActivity.java`](app/src/main/java/com/razorpay/pos/sdk/sample/MainActivity.java) | Six buttons and `onActivityResult` |
+
+## Run it
+
+1. Copy `local.properties.example` to `local.properties` and fill in your keys. This file is git-ignored; never commit keys.
+2. Open the folder in Android Studio (or run `./gradlew :app:assembleDebug`).
+3. Install on a Razorpay POS device (or an Android phone that has the Razorpay POS Service App) and tap the buttons in order: **Initialize**, **Pay**, then the rest.
+
+The sample uses the AAR from this repository's [`releases/3.13`](../../releases/3.13) folder through `flatDir` in `settings.gradle`. If you copy the sample elsewhere, put `razorpay-pos-sdk-3.13.aar` into `app/libs` and point `flatDir` at it.
+
+## Things worth copying into your own app
+
+* **The AAR needs `androidx.core`.** An AAR added through `flatDir` does not bring its own dependencies, so `app/build.gradle` adds `androidx.core:core`.
+* **No manifest work.** The AAR's manifest is merged automatically: `EzeAPIActivity`, the file provider, the permissions and the `<queries>` for the Service App all come with it.
+* **One request code per call**, so `onActivityResult` can tell the answers apart.
+* **A payment is paid only when the transaction status is `AUTHORIZED`**, not merely when the call returned `RESULT_OK`. See `SdkResult.isAuthorized()`.
+* **`reference1` must be unique** for every payment; it is how you look the payment up later.
+
+## Environments
+
+`pos.appMode` in `local.properties`: `DEMO` for testing (the SDK sends your demo app key), `PROD` for real payments (it sends your production app key). The SDK requires the `prodAppKey` field in every mode, so while you only have a demo key the sample repeats it there. Details: [initialize](../../docs/initialize.md) and [go live](../../docs/go-live.md).
+
+## Status
+
+Built successfully with Android Gradle Plugin 7.4.2, Gradle 7.5.1 and JDK 17 against SDK 3.13. **Not yet run on a device.**
+
+The sample's `minSdk` is 23 (Android 6.0), following Razorpay's mobile app guidance. The SDK itself supports older devices, so your own app can use a lower `minSdk`.

@@ -1,0 +1,21 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        google()
+        mavenCentral()
+        // The SDK is a local AAR. This points at the release folder of this repository;
+        // if you copy this sample elsewhere, put the .aar in app/libs and use dirs 'app/libs'.
+        flatDir { dirs '../../releases/3.13' }
+    }
+}
+
+rootProject.name = 'razorpay-pos-sdk-sample'
+include ':app'

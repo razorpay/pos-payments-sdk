@@ -1,0 +1,9 @@
+# Build output and IDE files
+.gradle/
+build/
+.idea/
+*.iml
+.DS_Store
+
+# Your private keys live here - never commit this file
+local.properties

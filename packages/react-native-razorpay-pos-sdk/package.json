@@ -1,0 +1,26 @@
+{
+  "name": "react-native-razorpay-pos-sdk",
+  "version": "1.0.0",
+  "description": "React Native (Android only) wrapper for the Razorpay POS SDK",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "android",
+    "README.md"
+  ],
+  "keywords": [
+    "react-native",
+    "razorpay",
+    "pos",
+    "payments",
+    "android"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/razorpay/pos-payments-sdk.git",
+    "directory": "packages/react-native-razorpay-pos-sdk"
+  },
+  "peerDependencies": {
+    "react-native": "*"
+  }
+}
