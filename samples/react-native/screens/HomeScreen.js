@@ -76,9 +76,11 @@ const HomeScreen = ({userName, onClosed}) => {
     },
   });
 
+  // YYYY-MM-DD, as the SDK expects, in the device's local time
   const today = () => {
     const d = new Date();
-    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    const pad = n => (n < 10 ? '0' + n : String(n));
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   };
 
   const logout = async () => {
@@ -172,7 +174,7 @@ const HomeScreen = ({userName, onClosed}) => {
           call(
             'getTransaction',
             JSON.stringify({
-              references: {reference1: referenceId, reference2: ' ', reference3: ' '},
+              options: {references: {additionalReferences: [referenceId]}},
             }),
           ),
         )}

@@ -40,7 +40,9 @@ import org.json.JSONObject;
  * Every method takes its request as a JSON string (use JSON.stringify in JavaScript) and returns a
  * Promise that resolves with the SDK's JSON response string ({status, result, error}). A call is
  * identified by its request code, so one pending call per operation is tracked; starting the same
- * operation again rejects the earlier, still pending, call.
+ * operation while it is still pending rejects the new call (E_IN_PROGRESS) and leaves the running
+ * one alone: the SDK answers every call of an operation with the same request code, so two calls
+ * in flight could not be told apart.
  */
 public class RNRazorpayPosSdkModule extends ReactContextBaseJavaModule implements ActivityEventListener {
 
@@ -317,13 +319,16 @@ public class RNRazorpayPosSdkModule extends ReactContextBaseJavaModule implement
             promise.reject("E_NO_ACTIVITY", new Exception("No foreground Activity to start the SDK from"));
             return null;
         }
-        Promise previous;
+        boolean busy;
         synchronized (pending) {
-            previous = pending.get(requestCode);
-            pending.put(requestCode, promise);
+            busy = pending.get(requestCode) != null;
+            if (!busy) {
+                pending.put(requestCode, promise);
+            }
         }
-        if (previous != null) {
-            previous.reject("E_SUPERSEDED", new Exception("The same SDK operation was started again"));
+        if (busy) {
+            promise.reject("E_IN_PROGRESS", new Exception("The same SDK operation is already running"));
+            return null;
         }
         return activity;
     }

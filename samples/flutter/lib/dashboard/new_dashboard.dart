@@ -62,9 +62,9 @@ class _NewDashboardScreenState extends State<NewDashboardScreen> {
     var sharedPref = await SharedPreferences.getInstance();
     setState(() {
       apiKey = Session.apiKey;
-      merchantName = sharedPref.getString(MERCHANT_NAME)!;
-      userName = sharedPref.getString(USERNAME)!;
-      appMode = sharedPref.getString(APP_MODE)!;
+      merchantName = sharedPref.getString(MERCHANT_NAME) ?? '';
+      userName = sharedPref.getString(USERNAME) ?? '';
+      appMode = sharedPref.getString(APP_MODE) ?? '';
     });
   }
 

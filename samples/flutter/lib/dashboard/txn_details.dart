@@ -46,9 +46,9 @@ class _TxnDetailsScreenState extends State<TxnDetailsScreen> {
   Future<void> getSettings() async {
     var sharedPref = await SharedPreferences.getInstance();
     apiKey = Session.apiKey;
-    merchantName = sharedPref.getString(MERCHANT_NAME)!;
-    userName = sharedPref.getString(USERNAME)!;
-    appMode = sharedPref.getString(APP_MODE)!;
+    merchantName = sharedPref.getString(MERCHANT_NAME) ?? '';
+    userName = sharedPref.getString(USERNAME) ?? '';
+    appMode = sharedPref.getString(APP_MODE) ?? '';
   }
 
   @override

@@ -710,7 +710,6 @@ public class NativeSampleActivity extends Activity implements OnClickListener {
         try {
             if (intent != null && intent.hasExtra("response")) {
                 Toast.makeText(this, intent.getStringExtra("response"), Toast.LENGTH_LONG).show();
-                Log.d("SampleAppLogs", intent.getStringExtra("response"));
                 TextView resultView = (TextView) findViewById(R.id.resultView);
                 resultView.setVisibility(View.VISIBLE);
                 resultView.setText(intent.getStringExtra("response"));

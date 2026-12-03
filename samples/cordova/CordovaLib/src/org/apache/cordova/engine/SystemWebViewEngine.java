@@ -171,10 +171,11 @@ public class SystemWebViewEngine implements CordovaWebViewEngine {
         settings.setSaveFormData(false);
         settings.setSavePassword(false);
         
-        // Jellybean rightfully tried to lock this down. Too bad they didn't give us a whitelist
-        // while we do this
+        // Changed from upstream Cordova-Android 4.1.1 (which sets this to true): a page loaded from
+        // file:// must not read other origins, because it carries the JavaScript bridge. The sample
+        // makes no cross-origin requests.
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.JELLY_BEAN) {
-            settings.setAllowUniversalAccessFromFileURLs(true);
+            settings.setAllowUniversalAccessFromFileURLs(false);
         }
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.JELLY_BEAN_MR1) {
             settings.setMediaPlaybackRequiresUserGesture(false);

@@ -78,7 +78,7 @@ Not exposed (use `pay` with a `paymentMode` instead): `cardTransaction`, `cashTr
   (`{"status":"fail","error":{...}}`): check `status` / `error.code` in the JSON.
 - It **rejects** (error `code`) when the request is not valid JSON (`E_INVALID_REQUEST`), the app has no foreground
   Activity (`E_NO_ACTIVITY`), the SDK call throws (`E_SDK_CALL`), the user leaves the SDK screen without an answer
-  (`E_CANCELLED`), or the same operation is started again before the first one finished (`E_SUPERSEDED`).
+  (`E_CANCELLED`), or the same operation is started while it is still running (`E_IN_PROGRESS`; the running call is not affected).
 
 ## Known limitations
 

@@ -22,7 +22,7 @@ app, read the Cordova part below.
 | `.../CordovaSampleActivity` | `CordovaActivity` host that loads `assets/www/index.html` |
 | `assets/www` | The Cordova web app: `form.html` (UI), `js/pos-sdk-helper.js` (all SDK calls) |
 | `res/xml/config.xml` | Cordova config; registers the bridge `<feature name="EzeAPIPlugin">` (class `com.eze.api.EzeAPIPlugin`, shipped inside the SDK AAR) |
-| `CordovaLib/` | Vendored Apache Cordova-Android 4.1.1 library (Apache-2.0 headers kept) |
+| `CordovaLib/` | Vendored Apache Cordova-Android 4.1.1 library (Apache-2.0 headers kept). Changed from upstream in three places, each marked with a comment: `file://` pages cannot read other origins, WebView permission requests (camera, microphone, location) are denied, and TLS certificate errors always cancel the load, in debug builds too |
 
 ## Prerequisites
 
@@ -60,7 +60,7 @@ Nothing secret is stored in a file of this repository; credentials are typed in 
 - `build.gradle` is the Cordova-generated file for Cordova-Android 4.1.1. `jcenter()` is still listed because AGP 4.0.x may need it; remove it when you upgrade AGP.
 - Cordova-Android 4.1.1 (2015) is old. Its `cordova.js` evaluates native messages with `eval`, so the Content-Security-Policy in `form.html` / `index.html` still contains `'unsafe-eval'`. Removing it needs a newer Cordova-Android; do that, and review the policy, before you reuse this page in a real app.
 - Sample apps only: no root detection, no `FLAG_SECURE` / backgrounding overlay, no encrypted storage. A production app handling card data needs them.
-- The SDK response is logged and shown in a Toast by `NativeSampleActivity` for demonstration. Do not do that in a production app.
+- The SDK response is shown in a Toast and on screen by `NativeSampleActivity` for demonstration (it is not logged). Do not show it like that in a production app.
 - The Cordova page demonstrates a subset of the operations (initialize, prepareDevice, card sale / cashback / cash@POS, cash, wallet, cheque, pay, UPI, remote pay, QR, normal / brand EMI, search, void, attach signature, close, check for updates). The native activity demonstrates all of them.
 
 ## Naming

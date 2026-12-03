@@ -271,8 +271,10 @@ public class SystemWebChromeClient extends WebChromeClient {
     @TargetApi(Build.VERSION_CODES.LOLLIPOP)
     @Override
     public void onPermissionRequest(final PermissionRequest request) {
-        Log.d(LOG_TAG, "onPermissionRequest: " + Arrays.toString(request.getResources()));
-        request.grant(request.getResources());
+        // Changed from upstream Cordova-Android 4.1.1 (which grants every request): web content gets
+        // no camera, microphone or location access. The sample does not need any.
+        Log.d(LOG_TAG, "onPermissionRequest denied: " + Arrays.toString(request.getResources()));
+        request.deny();
     }
 
     public void destroyLastDialog(){
