@@ -6,7 +6,7 @@ Please **do not open a public issue** for a security problem.
 
 Report it to **disclosures@razorpay.com**, following Razorpay's [Responsible Disclosure policy](https://razorpay.com/responsible-disclosure/).
 
-Include the SDK version, a description of the problem and steps to reproduce it. Never include real app keys, card data or customer information; use demo credentials.
+Include the SDK version, a description of the problem and steps to reproduce it. Never include real app keys, card data or customer information; use EXT-DEV credentials.
 
 ## Supported versions
 

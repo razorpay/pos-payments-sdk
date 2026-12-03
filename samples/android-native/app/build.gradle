@@ -21,7 +21,7 @@ android {
         versionCode 1
         versionName '1.0'
 
-        buildConfigField 'String', 'APP_MODE', "\"${posProp('pos.appMode', 'DEMO')}\""
+        buildConfigField 'String', 'APP_MODE', "\"${posProp('pos.appMode', 'EXT-DEV')}\""
         buildConfigField 'String', 'DEMO_APP_KEY', "\"${posProp('pos.demoAppKey', '')}\""
         buildConfigField 'String', 'PROD_APP_KEY', "\"${posProp('pos.prodAppKey', '')}\""
         buildConfigField 'String', 'MERCHANT_NAME', "\"${posProp('pos.merchantName', 'My Merchant')}\""

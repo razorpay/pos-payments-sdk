@@ -24,7 +24,7 @@ body:
     id: app-mode
     attributes:
       label: appMode
-      options: [DEMO, PROD]
+      options: [EXT-DEV, PROD]
     validations:
       required: true
   - type: input
