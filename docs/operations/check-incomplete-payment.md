@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`EzeAPI.checkForIncompleteTransaction()` checks whether the user has a payment that was started but never completed. If it finds one, the Razorpay POS Service App tells the user about it. If the payment succeeded, the call returns all its details.
+`EzeAPI.checkForIncompleteTransaction()` checks whether the user has a payment that was started but never completed. If it finds one, the Razorpay POS App tells the user about it. If the payment succeeded, the call returns all its details.
 
 ## When to use
 
@@ -11,10 +11,10 @@ A response can go missing, so a payment can be left in an unknown state. Typical
 - a time-out on the device: no response arrived, and you do not know whether the payment succeeded,
 - a network outage on the device: the request went through but the response did not come back,
 - any other condition that stops the device from receiving the response from the server,
-- your app crashed or was closed, or the Service App was,
+- your app crashed or was closed, or the POS App was,
 - the user pressed the back button while the payment may already have reached Razorpay POS.
 
-In these cases the Service App tells the user that an incomplete transaction was detected (the message "Response Not Received") and offers **Retrieve Transaction**. If the payment succeeded, the user completes it as usual, and gets the customer's signature if one is needed. If it failed, the user is told and can retry.
+In these cases the POS App tells the user that an incomplete transaction was detected (the message "Response Not Received") and offers **Retrieve Transaction**. If the payment succeeded, the user completes it as usual, and gets the customer's signature if one is needed. If it failed, the user is told and can retry.
 
 Razorpay POS strongly recommends that you call this API. The SDK also checks for incomplete payments on its own, but only when an SDK API is invoked. So, especially if you mostly take card payments, call it at suitable points in your app flow, for example:
 
@@ -204,5 +204,5 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
 ## Notes
 
-- A recovered payment may still be unsigned. If `result.txn.signReqd` is `"true"`, the Service App takes the signature as part of the flow.
+- A recovered payment may still be unsigned. If `result.txn.signReqd` is `"true"`, the POS App takes the signature as part of the flow.
 - See [Handling failures](../guides/handling-failures.md) for the full decision flow after an error, and [Fetch payment details](payment-details.md) to look up a single payment by your reference.

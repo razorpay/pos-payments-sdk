@@ -19,17 +19,17 @@ The SDK supports Android 5.0 (API 21) and higher. The reason is PCI DSS complian
 ## How it works
 
 ```
-Your app  -->  SDK (.aar)  -->  Razorpay POS Service App  -->  card reader + Razorpay servers
+Your app  -->  SDK (.aar)  -->  Razorpay POS App  -->  card reader + Razorpay servers
    ^                                        |
    +---------- result in onActivityResult --+
 ```
 
 1. Your app includes the SDK and calls a method on the `EzeAPI` class, for example `EzeAPI.pay(...)`.
-2. The SDK checks that the **Razorpay POS Service App** is installed on the device and starts it. If it is not installed, the SDK starts its install flow. The related error codes are `EZECLI_323002` to `EZECLI_323005`, `EZECLI_323020` and `EZECLI_323021` (see [Error codes](errors.md)).
-3. The Service App talks to the card reader (for card payments) and to the Razorpay POS servers, guides the user through the payment and works out the final status.
+2. The SDK checks that the **Razorpay POS App** is installed on the device and starts it. If it is not installed, the SDK starts its install flow. The related error codes are `EZECLI_323002` to `EZECLI_323005`, `EZECLI_323020` and `EZECLI_323021` (see [Error codes](errors.md)).
+3. The POS App talks to the card reader (for card payments) and to the Razorpay POS servers, guides the user through the payment and works out the final status.
 4. The SDK returns that status to your app, in `onActivityResult` of the Activity that made the call.
 
-The Service App, not the SDK, talks to the card reader.
+The POS App, not the SDK, talks to the card reader.
 
 ## Prerequisites
 
@@ -97,7 +97,7 @@ What the merged manifest of 3.13 contains:
 | Activity | `com.eze.api.EzeAPIActivity`, translucent full-screen theme, `configChanges="orientation\|keyboardHidden\|keyboard\|screenSize\|locale"` |
 | File provider | `com.ezetap.sdk.EzetapFileProvider`, authority `${applicationId}.EzetapFileProvider`, `exported="false"`, `grantUriPermissions="true"` |
 | Provider paths | `res/xml/provider_paths.xml` (shipped in the AAR): a `files-path` and an `external-path`, both named `razorpay-download`, `path="."` |
-| Package visibility | `<queries>` for `com.ezetap.service`, `com.ezetap.service.demo`, `com.ezetap.service.prod` and `com.ezetap.service.rzp` (the Service App packages; needed on Android 11 and higher) |
+| Package visibility | `<queries>` for `com.ezetap.service`, `com.ezetap.service.demo`, `com.ezetap.service.prod` and `com.ezetap.service.rzp` (the POS App packages; needed on Android 11 and higher) |
 | Permissions | `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `READ_EXTERNAL_STORAGE` (`maxSdkVersion` 32), `WRITE_EXTERNAL_STORAGE` (`maxSdkVersion` 32) |
 | Application attributes | `allowBackup="false"`, `requestLegacyExternalStorage="true"`, `supportsRtl="true"` |
 | SDK levels | `minSdkVersion` 15, `targetSdkVersion` 33 |

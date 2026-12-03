@@ -9,7 +9,7 @@ JavaScript functions and bundles the SDK binary `razorpay-pos-sdk-3.13.aar` in `
 ## What you need
 
 1. A React Native environment (the sample targets React Native 0.63 / Android Gradle Plugin 3.5.4+). The SDK manifest uses `<queries>`, which needs AGP 3.5.4, 3.6.4, 4.0.1 or newer.
-2. An Android phone or POS terminal with the Razorpay POS Service App installed, connected to the internet.
+2. An Android phone or POS terminal with the Razorpay POS App installed, connected to the internet.
 3. App key (or login credentials) and merchant name from the Razorpay POS integration team (pos-integrations@razorpay.com).
 4. A Razorpay POS card reader to test card payments.
 

@@ -36,5 +36,5 @@ EzeAPI.initialize(this, REQUEST_CODE_INITIALIZE, request);
 ## Notes
 
 - **Best practice:** run some Re. 1 test transactions and check the transaction flow, the portal information and so on.
-- What the SDK does with `appMode` and the keys is explained in [Initialize](initialize.md#demo-and-prod). In `PROD` mode the SDK calls the production Service App (`com.ezetap.service.prod`) and sends `prodAppKey`.
+- What the SDK does with `appMode` and the keys is explained in [Initialize](initialize.md#demo-and-prod). In `PROD` mode the SDK calls the production POS App (`com.ezetap.service.prod`) and sends `prodAppKey`.
 - Keep your app keys out of source control.

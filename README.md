@@ -1,16 +1,29 @@
-# Razorpay POS Payment SDK for Android
+# Razorpay POS Payment SDK
 
-Accept card, UPI, QR and wallet payments inside your own Android app, using a Razorpay POS device.
+Accept card, UPI, QR and wallet payments from your own app on a Razorpay POS device. Build your app natively for Android, or with Cordova, React Native or Flutter.
 
-Your app calls a few SDK methods. The SDK hands the payment over to the **Razorpay POS Service App** on the device, which talks to the card reader and to Razorpay, and returns the result to your app.
+Your app calls a few SDK methods. The SDK hands the payment over to the **Razorpay POS App** on the device, which talks to the card reader and to Razorpay, and returns the result to your app.
 
 ```
-Your app  ──►  SDK (.aar)  ──►  Razorpay POS Service App  ──►  card reader + Razorpay servers
+Your app  ──►  SDK (.aar)  ──►  Razorpay POS App  ──►  card reader + Razorpay servers
    ▲                                      │
    └────────── result in onActivityResult ┘
 ```
 
-## Quick start
+## Platforms
+
+The SDK is an Android library, so it runs on a Razorpay POS terminal or on an Android phone with the Razorpay POS App. Pick the guide for the way your app is built:
+
+| Your app is built with | Guide | Sample app |
+|---|---|---|
+| Native Android (Java or Kotlin) | [Quick start](#quick-start-native-android) below, then [Getting started](docs/getting-started.md) | [`samples/android-native`](samples/android-native) |
+| Apache Cordova | [Cordova](docs/platforms/cordova.md): the `EzeAPIPlugin` bridge comes with the SDK | [`samples/cordova`](samples/cordova) |
+| React Native | [React Native](docs/platforms/react-native.md): the wrapper is in [`packages/react-native-razorpay-pos-sdk`](packages/react-native-razorpay-pos-sdk) | [`samples/react-native`](samples/react-native) |
+| Flutter | [Flutter](docs/platforms/flutter.md): uses the pub.dev package `ezetap_sdk` | [`samples/flutter`](samples/flutter) |
+
+Every platform uses the same request and response fields, so the [documentation](docs/README.md) of each call applies to all of them. There is no iOS version: Razorpay POS devices run Android.
+
+## Quick start (native Android)
 
 1. **Get credentials.** Ask Razorpay POS for a demo app key (testing) and, later, a production app key.
 2. **Add the SDK.** Download [`razorpay-pos-sdk-3.13.aar`](releases/3.13/razorpay-pos-sdk-3.13.aar) into your app's `libs/` folder and add:
@@ -73,10 +86,11 @@ A complete, runnable version of this is the [Android native sample](samples/andr
 
 ## Requirements
 
-* A Razorpay POS device, or an Android phone with the Razorpay POS Service App
+* A Razorpay POS device, or an Android phone with the Razorpay POS App
 * Android 5.0 (API 21) or higher
 * A demo app key to test; a production app key to go live
 * An internet connection on the device
+* For Cordova, React Native or Flutter: the prerequisites in the [platform guide](#platforms) and in the sample's README
 
 ## What is in this repository
 

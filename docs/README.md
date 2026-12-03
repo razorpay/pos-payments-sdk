@@ -6,7 +6,7 @@ In short:
 
 - The SDK is an Android library (`.aar`) that lets your app take payments on a Razorpay POS device.
 - Your app calls `EzeAPI` methods with a JSON request and gets a JSON response in `onActivityResult`.
-- The SDK passes each call to the **Razorpay POS Service App** on the device, which handles the card reader, the customer and the Razorpay POS servers.
+- The SDK passes each call to the **Razorpay POS App** on the device, which handles the card reader, the customer and the Razorpay POS servers.
 - It supports card, UPI, QR code, wallet, cash, cheque and remote payments. One `pay` call can offer all the modes enabled for you.
 - The same SDK works from Cordova, React Native and Flutter apps (Android only).
 

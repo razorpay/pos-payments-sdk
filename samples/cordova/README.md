@@ -30,7 +30,7 @@ app, read the Cordova part below.
   No Gradle wrapper is committed: open the folder in Android Studio and let it pick a Gradle 6.x distribution.
 - The SDK binary `razorpay-pos-sdk-3.13.aar` from [`../../releases/3.13`](../../releases/3.13). It is **not copied** into this sample:
   `build.gradle` points a relative `flatDir` at `../../releases/3.13`, so keep the sample inside this repository layout.
-- A POS terminal / phone with the Razorpay POS Service App installed, and demo credentials from the Razorpay POS integration team (pos-integrations@razorpay.com).
+- A POS terminal / phone with the Razorpay POS App installed, and demo credentials from the Razorpay POS integration team (pos-integrations@razorpay.com).
 
 ## Configure your credentials (no secrets in the repo)
 
@@ -51,8 +51,8 @@ Nothing secret is stored in a file of this repository; credentials are typed in 
 
 - Dependency: `implementation(name: 'razorpay-pos-sdk-3.13', ext: 'aar')` plus `androidx.core:core` (the SDK's provider is AndroidX based) and `android.useAndroidX=true`.
 - `compileSdk` is 30 (`project.properties`), required by the 3.13 manifest (`requestLegacyExternalStorage`).
-- The SDK manifest already contains `EzeAPIActivity`, `<queries>` for the Service App packages and the file provider; the provider block in `AndroidManifest.xml` is kept only for explicitness. The provider class and the `<applicationId>.EzetapFileProvider` authority are fixed by the SDK binary and must not be renamed.
-- Cordova: the bridge action for "check for Service App update" is `checkForUpdates` (not `update`, which the SDK does not recognise).
+- The SDK manifest already contains `EzeAPIActivity`, `<queries>` for the POS App packages and the file provider; the provider block in `AndroidManifest.xml` is kept only for explicitness. The provider class and the `<applicationId>.EzetapFileProvider` authority are fixed by the SDK binary and must not be renamed.
+- Cordova: the bridge action for "check for POS App update" is `checkForUpdates` (not `update`, which the SDK does not recognise).
 - Hardening of the sample: no credential literals anywhere, API key held in memory only, `<access origin="*"/>` removed and Cordova `loglevel` set to `ERROR` in `res/xml/config.xml`, `android:exported` set explicitly on every activity, `minSdk` 23.
 
 ## Known limitations

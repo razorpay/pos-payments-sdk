@@ -4,13 +4,13 @@ All notable changes to the released SDK versions. Dates are the dates each versi
 
 ## 3.13 - 2023-10-19
 - New error code `EZECLI_323037`.
-- Fix: Service App closing when the app is minimised.
+- Fix: POS App closing when the app is minimised.
 
 ## 3.9 - 2023-07-14
 - Support for login with device serial number (`deviceLogin`).
 
 ## 3.8.1 - 2023-07-10
-- Removed the download of the Service App (code and flag) from the Razorpay server.
+- Removed the download of the POS App (code and flag) from the Razorpay server.
 
 ## 3.7 - 2023-06-01
 - UI enhancements with Razorpay branding.
@@ -19,7 +19,7 @@ All notable changes to the released SDK versions. Dates are the dates each versi
 ## 3.6 - 2023-04-11
 - Added the CardInfo API (`getCardInfo`).
 - Fixed `Nonce_not_found` error.
-- Added Play Store Service App download support.
+- Added Play Store POS App download support.
 
 ## 2.31 - 2022-09-29 (archived)
 - Uploaded 2022-09-29 ("uploading v2.31"); manifest permissions updated 2022-10-06.

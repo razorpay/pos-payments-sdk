@@ -6,7 +6,7 @@
 
 ## When to use
 
-Use `pay` when you want the Razorpay POS Service App to offer the enabled payment modes and let the customer choose. Use one of the mode-specific calls ([card](card.md), [UPI](upi.md), [QR code](qr-code.md), [wallet](wallet.md), [cash](cash.md), [cheque](cheque.md), [remote pay](remote-pay.md)) when your app already knows the mode.
+Use `pay` when you want the Razorpay POS App to offer the enabled payment modes and let the customer choose. Use one of the mode-specific calls ([card](card.md), [UPI](upi.md), [QR code](qr-code.md), [wallet](wallet.md), [cash](cash.md), [cheque](cheque.md), [remote pay](remote-pay.md)) when your app already knows the mode.
 
 Call [`initialize`](../initialize.md) first.
 

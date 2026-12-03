@@ -11,7 +11,7 @@ through a relative path dependency (`"file:../../packages/react-native-razorpay-
 ## Prerequisites
 
 - Node.js and npm, JDK 8 or 11, Android SDK (platform 29, build-tools 29.0.2), React Native 0.63 tooling (`npx react-native`). The sample's `minSdk` is 23 (Android 6.0); the SDK itself supports older devices.
-- An Android POS terminal or phone with the Razorpay POS Service App installed, connected to the internet.
+- An Android POS terminal or phone with the Razorpay POS App installed, connected to the internet.
 - App key, merchant name and user name from the Razorpay POS integration team (pos-integrations@razorpay.com).
 - Keep this folder at `samples/react-native` inside the repository: the plugin and its bundled SDK AAR are referenced by relative paths.
 

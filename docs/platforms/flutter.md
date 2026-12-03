@@ -5,8 +5,8 @@ Use this page if your app is built with Flutter. The binding works on **Android 
 ## How it works
 
 1. Your app includes the SDK, through the Flutter package, and collects payments.
-2. The SDK talks to the Razorpay POS Service App.
-3. The Service App talks to the card device and the Razorpay POS servers to finish the payment and tells the SDK the status.
+2. The SDK talks to the Razorpay POS App.
+3. The POS App talks to the card device and the Razorpay POS servers to finish the payment and tells the SDK the status.
 
 This is the same flow as for a native app: see [Getting started](../getting-started.md#how-it-works).
 
@@ -21,7 +21,7 @@ A working app is in [`samples/flutter`](../../samples/flutter/).
 ## Prerequisites
 
 - Flutter 3.x and the Android SDK.
-- An Android device (a Razorpay POS terminal, or a phone with the Razorpay POS Service App). The SDK supports Android 5.0 (API 21) and higher.
+- An Android device (a Razorpay POS terminal, or a phone with the Razorpay POS App). The SDK supports Android 5.0 (API 21) and higher.
 - An app key from Razorpay POS: see [Getting started](../getting-started.md#get-demo-access).
 
 ## Install
@@ -100,4 +100,4 @@ The Dart source of the package is not part of this repository, so these names ha
 ## Notes
 
 - Check `status` in the JSON response: a failed operation does not throw. The sample also treats a platform exception as a failure.
-- The sample asks for the *install unknown apps* and *storage* permissions at start. Newer SDK builds no longer download the Service App, so these may not be needed. Check with the package version you use.
+- The sample asks for the *install unknown apps* and *storage* permissions at start. Newer SDK builds no longer download the POS App, so these may not be needed. Check with the package version you use.
