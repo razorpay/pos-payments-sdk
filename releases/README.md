@@ -16,6 +16,4 @@ cd releases && shasum -a 256 -c SHA256SUMS
 
 ## Notes
 
-* From 4.01 the file is named `razorpay-pos-payments-sdk-<version>.aar`. Earlier versions were named `razorpay-pos-sdk-<version>.aar`; if you upgrade, update the file name in your Gradle dependency.
-* The `.aar` file is an unchanged binary. From 4.01 the class to call is `com.eze.api.RazorpayAPI`. Package names inside the file (`com.eze.api`, `com.ezetap.sdk`) keep their original names.
 * Release notes are in the [changelog](../CHANGELOG.md).

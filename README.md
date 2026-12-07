@@ -115,8 +115,6 @@ Test your integration in `EXT-DEV` first. When Razorpay POS has verified it, swi
 
 Error codes start with `RZP_` (Razorpay POS server and payment gateway) or `RZPCLI_` (the SDK). See [Error codes](https://slashdocs.razorpay.com/app/d/doc_rpkivdu4hrx4nbds#error-codes) in the integration guide.
 
-> **Note:** a few error codes may come with the prefix `EZETAP_` or `EZECLI_`. They have the same digits and meaning as the `RZP_` and `RZPCLI_` codes (`EZETAP_1000008` is the same error as `RZP_1000008`), so handle both forms.
-
 ## Support
 
 Integration questions: email **pos-integrations@razorpay.com**, or open an issue.
