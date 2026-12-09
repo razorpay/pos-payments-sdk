@@ -96,7 +96,7 @@ A complete, runnable version of this is the [Android native sample](samples/andr
 | [`releases/`](releases/README.md) | The SDK binary (`.aar`), with its checksum |
 | [`samples/android-native/`](samples/android-native) | **Start here.** Smallest working Android app |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each SDK version |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | How to propose a change, and how to report a vulnerability |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md) | How the repository is maintained, and how to report a vulnerability |
 
 ## Versions
 
@@ -117,9 +117,11 @@ Error codes start with `RZP_` (Razorpay POS server and payment gateway) or `RZPC
 
 ## Support
 
-Integration questions: email **pos-integrations@razorpay.com**, or open an issue.
+This repository is read-only: it does not take issues or pull requests.
 
-Security problems: do not open an issue; follow [SECURITY.md](SECURITY.md).
+Integration questions: email **pos-integrations@razorpay.com**.
+
+Security problems: follow [SECURITY.md](SECURITY.md).
 
 ## License
 
