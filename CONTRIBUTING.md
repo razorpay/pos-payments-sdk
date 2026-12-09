@@ -1,17 +1,13 @@
 # Contributing
 
-This repository distributes the Razorpay POS SDK binary, the quick start and the Android sample app. The SDK source code is maintained elsewhere, so changes here are limited to documentation, samples and release files.
+This repository distributes the Razorpay POS SDK binary, the quick start and the Android sample app. It is read-only: it does not take issues or pull requests from outside Razorpay POS.
 
-## Questions and problems
+- Integration questions: email **pos-integrations@razorpay.com**. Never send app keys, card data or customer information; redact them from logs.
+- Security problems: follow [SECURITY.md](SECURITY.md).
 
-- Integration questions and bug reports: open an issue (use the template) or email **pos-integrations@razorpay.com**. Never post app keys, card data or customer information; redact them from logs.
-- Security problems: do not open an issue. Follow [SECURITY.md](SECURITY.md).
+## Maintainers
 
-## Proposing a change
-
-1. Branch from `master` and keep the change focused.
-2. **Sign your commits.** The repository rejects unsigned commits.
-3. Open a pull request and fill in the template. Documentation and sample changes need a review before they are merged.
+Changes go through a pull request from a branch of `master`, with signed commits and a review from a code owner (see [`.github/CODEOWNERS`](.github/CODEOWNERS)).
 
 Conventions:
 
@@ -19,7 +15,7 @@ Conventions:
 - Samples never contain credentials. They read keys from a git-ignored `local.properties` or ask for them at run time.
 - Do not commit build output, `node_modules`, keystores or IDE files (see `.gitignore`).
 
-## Adding an SDK release (maintainers)
+## Adding an SDK release
 
 1. Copy the unchanged binary from the SDK build to `releases/<version>/razorpay-pos-payments-sdk-<version>.aar`.
 2. Add its checksum to `releases/SHA256SUMS` (`cd releases && shasum -a 256 <version>/razorpay-pos-payments-sdk-<version>.aar >> SHA256SUMS`) and add a row to the table in [`releases/README.md`](releases/README.md).
